@@ -21,6 +21,48 @@ const cardImagesTheme1 = [
   "vue-card.svg",
 ].map((filename) => new URL(`../assets/img/cards/theme1/${filename}`, import.meta.url).href);
 
+const cardImagesTheme2 = [
+  "banana.svg",
+  "coin.svg",
+  "controller.svg",
+  "cubes.svg",
+  "gameboy.svg",
+  "labyrinth.svg",
+  "medal.svg",
+  "pacman.svg",
+  "pacman2.svg",
+  "pixel.svg",
+  "play.svg",
+  "playcard.svg",
+  "puzzles.svg",
+  "snake.svg",
+  "squit1.svg",
+  "squit2.svg",
+  "squit3.svg",
+  "todd.svg",
+].map((filename) => new URL(`../assets/img/cards/theme2/${filename}`, import.meta.url).href);
+
+const cardImagesTheme3 = [
+  "basket.svg",
+  "cookhut.svg",
+  "cup.svg",
+  "dabubble.svg",
+  "doublecoins.svg",
+  "eggs.svg",
+  "emoji.svg",
+  "flower.svg",
+  "frames.svg",
+  "join.svg",
+  "noodlescup.svg",
+  "pepehut.svg",
+  "pokemon.svg",
+  "profil.svg",
+  "rightarrow.svg",
+  "tictactoe.svg",
+  "trees.svg",
+  "wave.svg",
+].map((filename) => new URL(`../assets/img/cards/theme3/${filename}`, import.meta.url).href);
+
 const playcards = document.getElementById("playcards");
 const playerpoints = document.getElementById("playerpoints");
 const currentplayer = document.getElementById("currentplayer");
