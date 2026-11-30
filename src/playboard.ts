@@ -1,6 +1,6 @@
 import "./styles/pages/playboard.scss";
 
-const cardImages = [
+const cardImagesTheme1 = [
   "angular-card.svg",
   "bs-card.svg",
   "css-card.svg",
@@ -40,10 +40,10 @@ function shuffleCards<T>(items: T[]): T[] {
 }
 
 function createCardPairs(cardCount: number): string[] {
-  if (!Number.isInteger(cardCount) || cardCount < 2 || cardCount % 2 !== 0 || cardCount > cardImages.length * 2) {
+  if (!Number.isInteger(cardCount) || cardCount < 2 || cardCount % 2 !== 0 || cardCount > cardImagesTheme1.length * 2) {
     throw new Error("Die Kartenanzahl muss gerade sein und es müssen genügend Motive vorhanden sein.");
   }
-  const selectedImages = shuffleCards(cardImages).slice(0, cardCount / 2);
+  const selectedImages = shuffleCards(cardImagesTheme1).slice(0, cardCount / 2);
   return shuffleCards([...selectedImages, ...selectedImages]);
 }
 
