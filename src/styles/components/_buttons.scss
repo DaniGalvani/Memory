@@ -20,7 +20,7 @@
   transform-origin: top center;
   position: relative;
   isolation: isolate;
-  background-color: transparent;
+  background-color: colors.$transparent;
 
   &::before {
     content: "";
@@ -95,7 +95,7 @@
 .btn-start {
   @include mixin.center-flex(row, space-between, center);
   text-decoration: none;
-  color: #333;
+  color: colors.$text-dark;
   font-weight: bold;
   background-color: colors.$btn-start;
   transition: background-color 0.2s ease;

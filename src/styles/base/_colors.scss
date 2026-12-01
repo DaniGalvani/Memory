@@ -2,6 +2,30 @@ $primary-color: #303131;
 $btn-start: #F0EA6E;
 $primary-color-hover: #ff3b2e;
 $secondary-color: #86E9D633;
-$text-color: #FFFFFF;
+$white: #FFFFFF;
+$text-color: $white;
+$text-dark: #333;
+$settings-panel: #f6f6f6;
+$transparent: transparent;
 $blue-color: #2BB1FF;
 $orange-color: #F58E39;
+$pawn-orange: #ea6900;
+$pawn-blue: #097fc5;
+
+$theme1-exit-outline: #4dd5bc;
+$theme1-exit-shadow: rgba($btn-start, 0.25);
+
+$theme2-background: #294e5e;
+$theme2-header-background: #535d75;
+$theme2-exit-background: #5b5a75;
+$theme2-accent: #ed1b76;
+$theme2-current-blue: #1faafc;
+
+$theme3-header-background: #f0f3f4;
+$theme3-ink: #1e7594;
+$theme3-exit-background: #bfe5f2;
+
+$theme4-header-background: #f0e5d9;
+$theme4-ink: #a95200;
+$theme4-accent: #f3832d;
+$theme4-exit-background: #fff9f2;

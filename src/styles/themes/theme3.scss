@@ -1,0 +1,51 @@
+@use "sass:math";
+@use "../base/colors";
+@use "../base/fonts";
+@use "../base/variables" as vars;
+
+.theme3 {
+  background-color: colors.$white;
+  color: colors.$theme3-ink;
+  font-family: fonts.$theme3-font-family;
+
+  .playboard__header {
+    background-color: colors.$theme3-header-background;
+    font-weight: fonts.$theme3-header-weight;
+
+    .player-points {
+      width: vars.$theme3-score-width;
+      font-size: fonts.$theme3-header-font-size;
+    }
+
+    .current-player {
+      font: inherit;
+      font-size: fonts.$theme3-header-font-size;
+    }
+
+    .game-exit {
+      width: vars.$theme3-exit-width;
+      background-color: colors.$theme3-exit-background;
+      color: colors.$theme3-ink;
+      font: inherit;
+      font-size: fonts.$font-size-xs;
+
+      &::before {
+        width: vars.$theme3-exit-icon-size;
+        height: vars.$theme3-exit-icon-size;
+      }
+
+      &:hover, &:focus-visible {
+        box-shadow: inset 0 0 0 2px colors.$theme3-ink;
+      }
+    }
+  }
+
+  .card {
+    aspect-ratio: math.div(vars.$default-card-width, vars.$theme3-card-height);
+    border-radius: vars.$theme3-card-radius;
+  }
+
+  .card__cover::before {
+    background-image: vars.$theme3-card-cover;
+  }
+}

@@ -1,0 +1,63 @@
+@use "../base/colors" as colors;
+@use "../base/fonts" as fonts;
+@use "../base/variables" as vars;
+
+body {
+  background-color: colors.$primary-color;
+  color: colors.$text-color;
+}
+
+.player-marker::before {
+  background-color: colors.$blue-color;
+}
+
+.player-orange .player-marker::before {
+  background-color: colors.$orange-color;
+}
+
+.playboard {
+  .player-points {
+    background-color: colors.$secondary-color;
+
+    div span {
+      font-family: "Red Rose", sans-serif;
+      font-size: fonts.$font-size-sm;
+
+      &.points-blue {
+        color: colors.$blue-color;
+      }
+
+      &.points-orange {
+        color: colors.$orange-color;
+      }
+    }
+  }
+
+  .current-player {
+    font-family: "Red Rose Regular", sans-serif;
+    font-size: fonts.$font-size-md;
+  }
+
+  .game-exit {
+    font-family: "Red Rose", sans-serif;
+    font-size: fonts.$font-size-sm;
+    background-color: colors.$secondary-color;
+    color: colors.$text-color;
+    border: none;
+    box-shadow: inset 0 0 0 1px colors.$theme1-exit-outline;
+    transition: box-shadow 150ms ease;
+
+    &:hover {
+      box-shadow: inset 0 0 0 3px colors.$theme1-exit-outline, 4px 4px 4px colors.$theme1-exit-shadow;
+    }
+  }
+}
+
+.card {
+  background-color: colors.$transparent;
+  border: none;
+
+  &__cover::before {
+    background-image: vars.$theme1-card-cover;
+  }
+}

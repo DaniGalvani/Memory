@@ -63,10 +63,39 @@ const cardImagesTheme3 = [
   "wave.svg",
 ].map((filename) => new URL(`../assets/img/cards/theme3/${filename}`, import.meta.url).href);
 
+const cardImagesTheme4 = [
+  "bowl.svg",
+  "brezel.svg",
+  "burger.svg",
+  "cake.svg",
+  "chickencup.svg",
+  "chocolate.svg",
+  "cupcake.svg",
+  "donut.svg",
+  "icecream.svg",
+  "makkarons.svg",
+  "pizza.svg",
+  "pommes.svg",
+  "pudding.svg",
+  "sandwich.svg",
+  "susage.svg",
+  "sushi.svg",
+  "tortilla.svg",
+  "wrap.svg",
+].map((filename) => new URL(`../assets/img/cards/theme4/${filename}`, import.meta.url).href);
+
+const cardImagesByTheme = {
+  theme1: cardImagesTheme1,
+  theme2: cardImagesTheme2,
+  theme3: cardImagesTheme3,
+  theme4: cardImagesTheme4,
+};
+
+function isTheme(value: string): value is keyof typeof cardImagesByTheme {
+  return Object.hasOwn(cardImagesByTheme, value);
+}
+
 const playcards = document.getElementById("playcards");
-const playerpoints = document.getElementById("playerpoints");
-const currentplayer = document.getElementById("currentplayer");
-const gameexit = document.querySelector(".game-exit");
 
 init();
 
@@ -81,17 +110,23 @@ function shuffleCards<T>(items: T[]): T[] {
   return shuffled;
 }
 
-function createCardPairs(cardCount: number): string[] {
-  if (!Number.isInteger(cardCount) || cardCount < 2 || cardCount % 2 !== 0 || cardCount > cardImagesTheme1.length * 2) {
+function createCardPairs(cardCount: number, images: string[]): string[] {
+  if (!Number.isInteger(cardCount) || cardCount < 2 || cardCount % 2 !== 0 || cardCount > images.length * 2) {
     throw new Error("Die Kartenanzahl muss gerade sein und es müssen genügend Motive vorhanden sein.");
   }
-  const selectedImages = shuffleCards(cardImagesTheme1).slice(0, cardCount / 2);
+  const selectedImages = shuffleCards(images).slice(0, cardCount / 2);
   return shuffleCards([...selectedImages, ...selectedImages]);
 }
 
 function init() {
   if (playcards) {
     const parameters = new URLSearchParams(window.location.search);
+    const requestedTheme = parameters.get("theme") ?? "theme1";
+    const theme = isTheme(requestedTheme) ? requestedTheme : "theme1";
+    const player = parameters.get("player") === "orange" ? "orange" : "blue";
+    document.body.classList.add(theme, `player-${player}`);
+    document.querySelector(".player-marker")?.setAttribute("aria-label", player === "orange" ? "Orange player" : "Blue player");
+
     if (parameters.get("cards") === "32") {
       parameters.set("cards", "36");
       window.history.replaceState(null, "", `${window.location.pathname}?${parameters}${window.location.hash}`);
@@ -100,17 +135,14 @@ function init() {
     const savedCardCount = Number(localStorage.getItem("cardCount"));
     const fallbackCount = [16, 24, 36].includes(savedCardCount) ? savedCardCount : 16;
     const cardCount = [16, 24, 36].includes(requestedCount) ? requestedCount : fallbackCount;
-    const columns = cardCount === 16 ? 4 : 6;
-    const cards = createCardPairs(cardCount);
+    const cards = createCardPairs(cardCount, cardImagesByTheme[theme]);
 
     playcards.dataset.cardCount = String(cardCount);
-    playcards.style.setProperty("--columns", String(columns));
-    playcards.style.setProperty("--board-width", `${columns * 120 + (columns - 1) * 16}px`);
     playcards.innerHTML = cards.map((image, index) => `
       <button class="card" type="button" aria-label="Karte ${index + 1} umdrehen">
         <div class="card__inner">
-          <div class="card__face"></div>
-          <div class="card__face card__face--back" style="background-image: url('${image}')"></div>
+          <div class="card__face card__cover"></div>
+          <div class="card__face card__face--back"><img class="card__image" src="${image}" alt="" draggable="false"></div>
         </div>
       </button>
     `).join("");

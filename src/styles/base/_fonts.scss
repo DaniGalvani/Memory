@@ -4,11 +4,63 @@ $font-size-md: 26px;
 $font-size-lg: 40px;
 $font-size-xl: 54px;
 
+$theme2-font-family: "Orbitron", sans-serif;
+$theme2-score-font-size: 30px;
+$theme2-current-font-size: 32px;
+$theme2-label-weight: 600;
+$theme2-score-weight: 700;
+$theme2-current-spacing: 0.075em;
+$theme2-exit-spacing: 0.03em;
+
+$theme3-font-family: "Almarai Bold", "Almarai", sans-serif;
+$theme3-header-font-size: 32px;
+$theme3-header-weight: 700;
+
+$theme4-font-family: "Klee One", cursive;
+$theme4-accent-font-family: "Delius Unicase", cursive;
+$theme4-current-font-size: 32px;
+$theme4-score-font-size: 30px;
+$theme4-exit-font-size: 16px;
+$theme4-current-weight: 400;
+$theme4-accent-weight: 700;
+
+@font-face {
+  font-family: "Klee One";
+  src: url("../../../fonts/Klee_One/KleeOne-Regular-latin.woff2") format("woff2");
+  font-weight: $theme4-current-weight;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Delius Unicase";
+  src: url("../../../fonts/Delius_Unicase/DeliusUnicase-Bold-latin.woff2") format("woff2");
+  font-weight: $theme4-accent-weight;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Orbitron";
+  src: url("../../../fonts/Orbitron/Orbitron-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
 @font-face {
   font-family: 'Almarai';
   src: url('/fonts/Almarai/Almarai-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
+}
+
+@font-face {
+  font-family: 'Almarai Bold';
+  src: url('/fonts/Almarai/Almarai-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {

@@ -13,8 +13,8 @@
 
 body {
   font-family: "Red Rose", sans-serif;
-  background-color: white;
-  color: #333;
+  background-color: colors.$white;
+  color: colors.$text-dark;
   @include mixin.body-style();
 }
 
@@ -61,7 +61,7 @@ body {
     width: max-content;
     min-width: 576px;
     height: 81px;
-    background-color: #f6f6f6;
+    background-color: colors.$settings-panel;
     padding-inline: 20px;
     transition: padding-right 0.3s ease-in-out;
     cursor: pointer;
@@ -80,7 +80,7 @@ body {
         gap: 16px;
         padding: 0;
         border: 0;
-        background: transparent;
+        background: colors.$transparent;
         color: inherit;
         font: inherit;
         white-space: nowrap;
@@ -145,12 +145,12 @@ body {
       width: 20px;
       height: 20px;
       appearance: none;
-      border: 3px solid #303131;
+      border: 3px solid colors.$primary-color;
       border-radius: 50%;
 
       &:checked {
-        background-color: #303131;
-        box-shadow: inset 0 0 0 4px white;
+        background-color: colors.$primary-color;
+        box-shadow: inset 0 0 0 4px colors.$white;
       }
     }
   }
@@ -214,8 +214,8 @@ body {
 
 .theme-options-hv {
   &:hover input[type="radio"] {
-    background-color: #303131;
-    box-shadow: inset 0 0 0 4px white;
+    background-color: colors.$primary-color;
+    box-shadow: inset 0 0 0 4px colors.$white;
   }
 }
 

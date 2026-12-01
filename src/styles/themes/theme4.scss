@@ -1,0 +1,52 @@
+@use "../abstract/mixin";
+@use "../base/colors";
+@use "../base/fonts";
+@use "../base/variables" as vars;
+
+.theme4 {
+  background-color: colors.$white;
+  color: colors.$theme4-ink;
+  font-family: fonts.$theme4-font-family;
+
+  .playboard__header {
+    background-color: colors.$theme4-header-background;
+
+    .player-points {
+      width: vars.$theme4-score-width;
+      font: fonts.$theme4-accent-weight #{fonts.$theme4-score-font-size} / 1 fonts.$theme4-accent-font-family;
+    }
+
+    .current-player {
+      font: fonts.$theme4-current-weight #{fonts.$theme4-current-font-size} / 1.2 fonts.$theme4-font-family;
+    }
+
+    .game-exit {
+      width: vars.$theme4-exit-width;
+      min-height: vars.$theme4-exit-height;
+      border: solid colors.$theme4-accent;
+      border-width: vars.$theme4-exit-border-width;
+      border-radius: vars.$theme4-exit-radius;
+      background-color: colors.$theme4-exit-background;
+      color: colors.$theme4-accent;
+      font: fonts.$theme4-accent-weight #{fonts.$theme4-exit-font-size} / 1.2 fonts.$theme4-accent-font-family;
+
+      &::before {
+        width: vars.$theme4-exit-icon-size;
+        height: vars.$theme4-exit-icon-size;
+      }
+
+      &:hover, &:focus-visible {
+        box-shadow: inset 0 0 0 1px colors.$theme4-accent;
+      }
+    }
+  }
+
+  .play-cards {
+    @include mixin.card-grid(vars.$theme4-card-size);
+    row-gap: vars.$theme4-row-gap;
+  }
+
+  .card__cover::before {
+    background-image: vars.$theme4-card-cover;
+  }
+}

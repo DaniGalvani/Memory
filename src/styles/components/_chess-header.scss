@@ -1,0 +1,172 @@
+@use "../base/colors";
+@use "../base/variables" as vars;
+
+:is(.theme3, .theme4) {
+  .playboard {
+    margin-top: vars.$compact-board-top;
+  }
+
+  .playboard__header {
+    .player-points {
+      div {
+        gap: vars.$chess-score-gap;
+      }
+
+      img {
+        width: vars.$chess-pawn-width;
+        height: vars.$chess-pawn-height;
+      }
+    }
+
+    .current-player .player-marker {
+      border-radius: vars.$chess-marker-radius;
+      background-color: colors.$pawn-blue;
+    }
+
+    .game-exit {
+      img {
+        display: none;
+      }
+
+      &::before {
+        content: "";
+        background-color: currentColor;
+        mask: vars.$exit-game-icon center / contain no-repeat;
+      }
+    }
+  }
+
+  &.player-orange .current-player .player-marker {
+    background-color: colors.$pawn-orange;
+  }
+}
+
+:is(.theme2, .theme3) .playboard__header .game-exit {
+  min-height: vars.$chess-control-height;
+  border-radius: vars.$chess-header-radius;
+}
+
+:is(.theme2, .theme3, .theme4) {
+  .playboard__header {
+    align-items: center;
+    gap: vars.$chess-header-gap;
+    min-height: vars.$chess-header-height;
+    padding: vars.$chess-header-padding;
+    border-radius: vars.$chess-header-radius;
+
+    .player-info {
+      display: contents;
+    }
+
+    .player-points {
+      justify-content: space-between;
+      min-height: vars.$chess-control-height;
+      padding-inline: 16px;
+      border-radius: vars.$chess-header-radius;
+      background-color: colors.$white;
+      line-height: 1;
+
+      div {
+        padding: 0;
+
+        span {
+          margin: 0;
+          font: inherit;
+
+          &.points-orange {
+            color: colors.$pawn-orange;
+          }
+
+          &.points-blue {
+            color: colors.$pawn-blue;
+          }
+        }
+      }
+
+      .score-orange {
+        order: -1;
+
+        img {
+          content: vars.$chess-orange-pawn;
+        }
+      }
+
+      .score-blue img {
+        content: vars.$chess-blue-pawn;
+      }
+    }
+
+    .current-player {
+      gap: 20px;
+      margin: 0;
+      white-space: nowrap;
+
+      .player-marker {
+        width: vars.$chess-marker-size;
+        height: vars.$chess-marker-size;
+        padding: 0;
+
+        &::before {
+          width: vars.$chess-current-pawn-width;
+          height: vars.$chess-current-pawn-height;
+          background-color: colors.$white;
+          mask-image: vars.$chess-current-pawn;
+        }
+      }
+    }
+
+    .game-exit {
+      gap: 8px;
+      padding: 6px 12px;
+      box-shadow: none;
+      white-space: nowrap;
+
+      img {
+        margin: 0;
+      }
+    }
+  }
+
+  @media (max-width: vars.$chess-header-breakpoint) {
+    .playboard__header {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 16px;
+
+      .player-points, .game-exit {
+        max-width: 100%;
+      }
+
+      .game-exit {
+        grid-area: 1 / 2;
+        justify-self: end;
+      }
+
+      .current-player {
+        grid-column: span 2;
+        justify-content: center;
+        font-size: clamp(18px, 4vw, 28px);
+      }
+    }
+  }
+
+  @media (max-width: vars.$chess-compact-breakpoint) {
+    .playboard__header {
+      .player-points {
+        padding-inline: 8px;
+        font-size: 22px;
+      }
+
+      .game-exit {
+        gap: 4px;
+        padding-inline: 4px;
+        font-size: 15px;
+
+        img {
+          width: 22px;
+          height: 22px;
+        }
+      }
+    }
+  }
+}

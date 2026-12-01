@@ -1,6 +1,10 @@
-@use "/src/styles/base/colors" as colors;
 @use "/src/styles/abstract/mixin" as mixin;
-@use "/src/styles/base/fonts" as fonts;
+@use "../base/variables" as vars;
+@use "../themes/theme1" as theme1;
+@use "../themes/theme2";
+@use "../themes/theme3";
+@use "../themes/theme4";
+@use "../components/chess-header";
 
 * {
   margin: 0;
@@ -10,8 +14,6 @@
 
 body {
   @include mixin.body-style();
-  background-color: colors.$primary-color;
-  color: colors.$text-color;
 }
 
 .playboard-main {
@@ -55,7 +57,6 @@ body {
     max-width: 100%;
     min-width: 0;
     min-height: 62px;
-    background-color: colors.$secondary-color;
 
     div {
       display: flex;
@@ -65,15 +66,6 @@ body {
 
       span {
         margin-left: 5px;
-        font-family: "Red Rose", sans-serif;
-        font-size: fonts.$font-size-sm;
-
-        &.points-blue {
-          color: colors.$blue-color;
-        }
-        &.points-orange {
-          color: colors.$orange-color;
-        }
       }
     }
   }
@@ -82,8 +74,6 @@ body {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    font-family: "Red Rose Regular", sans-serif;
-    font-size: fonts.$font-size-md;
     width: auto;
     margin-left: auto;
 
@@ -93,9 +83,11 @@ body {
       justify-content: center;
       padding: 0 10px;
 
-      img {
+      &::before {
+        content: "";
         width: 29px;
         height: 24px;
+        mask: vars.$player-label-icon center / contain no-repeat;
       }
     }
   }
@@ -105,18 +97,7 @@ body {
     align-items: center;
     justify-content: center;
     padding: 16px 24px;
-    font-family: "Red Rose", sans-serif;
-    font-size: fonts.$font-size-sm;
-    background-color: colors.$secondary-color;
-    color: colors.$text-color;
-    border: none;
     cursor: pointer;
-    box-shadow: inset 0 0 0 1px #4dd5bc;
-    transition: box-shadow 150ms ease;
-
-    &:hover {
-      box-shadow: inset 0 0 0 3px #4dd5bc, 4px 4px 4px rgba(colors.$btn-start, 0.25);
-    }
 
     img {
       margin-right: 10px;
@@ -128,12 +109,12 @@ body {
 
 .play-cards {
   display: grid;
-  grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr));
-  gap: clamp(4px, 1.5vw, 16px);
+  @include mixin.card-grid(vars.$default-card-width);
+  justify-content: center;
+  gap: vars.$card-grid-gap;
   width: 100%;
-  max-width: var(--board-width, 528px);
   height: auto;
-  margin-top: 54px;
+  margin-top: vars.$card-grid-top;
   margin-bottom: 32px;
 }
 
@@ -149,8 +130,6 @@ body {
   width: 100%;
   min-width: 0;
   aspect-ratio: 1 / 1;
-  background-color: transparent;
-  border: none;
   cursor: pointer;
 
   &__inner {
@@ -164,16 +143,31 @@ body {
   &__face {
     position: absolute;
     inset: 0;
-    background-image: url('../../../assets/img/cards/theme1/Code vibes card.svg');
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
     backface-visibility: hidden;
 
     &--back {
       transform: rotateY(180deg);
-      background-image: none;
     }
+  }
+
+  &__cover::before, &__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  &__cover::before {
+    content: "";
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  &__image {
+    object-fit: contain;
   }
 
   &.flipped .card__inner {

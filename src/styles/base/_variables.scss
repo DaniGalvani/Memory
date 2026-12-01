@@ -1,3 +1,63 @@
 $start-scale: 1.15;
 $start-width: 126px;
 $start-growth: 0px;
+
+$default-card-width: 120px;
+$card-grid-gap: clamp(4px, 1.5vw, 16px);
+$card-grid-top: 54px;
+
+$chess-header-height: 102px;
+$chess-header-padding: 24px;
+$chess-header-gap: 16px;
+$chess-header-radius: 10px;
+$chess-control-height: 54px;
+$chess-marker-size: 40px;
+$chess-current-pawn-width: 25px;
+$chess-current-pawn-height: 32px;
+$chess-header-breakpoint: 54rem;
+$chess-compact-breakpoint: 30rem;
+
+$compact-board-top: 10px;
+$chess-score-gap: 4px;
+$chess-pawn-width: 20px;
+$chess-pawn-height: 26px;
+$chess-marker-radius: 8px;
+
+$theme2-card-width: 105px;
+$theme2-card-height: 120px;
+$theme2-card-radius: 12px;
+$theme2-score-width: 182px;
+$theme2-exit-width: 194px;
+$theme2-pawn-width: 22px;
+$theme2-pawn-height: 28px;
+
+// SVG-Export: 129 × 144, sichtbare Karte ab (6, 6) mit 105 × 120.
+$theme2-art-left: calc(-100% * 6 / 105);
+$theme2-art-top: calc(-100% * 6 / 120);
+$theme2-art-width: calc(100% * 129 / 105);
+$theme2-art-height: calc(100% * 144 / 120);
+
+$theme3-card-height: 100px;
+$theme3-card-radius: 13px;
+$theme3-score-width: 156px;
+$theme3-exit-width: 172px;
+$theme3-exit-icon-size: 1.5em;
+
+$theme4-card-size: 122px;
+$theme4-row-gap: clamp(4px, 1.5vw, 14px);
+$theme4-score-width: 160px;
+$theme4-exit-width: 174px;
+$theme4-exit-height: 48px;
+$theme4-exit-icon-size: 22px;
+$theme4-exit-border-width: 1px 2px 2px 1px;
+$theme4-exit-radius: 12px 10px 11px 9px / 9px 11px 10px 8px;
+
+$theme1-card-cover: url("../../../assets/img/cards/theme1/Code vibes card.svg");
+$theme2-card-cover: url("../../../assets/img/cards/theme2/gaming-card.svg");
+$theme3-card-cover: url("../../../assets/img/cards/theme3/DAproject-card.svg");
+$theme4-card-cover: url("../../../assets/img/cards/theme4/food-card.svg");
+$player-label-icon: url("../../../assets/icons/label.svg");
+$chess-orange-pawn: url("../../../assets/img/chess-orange.svg");
+$chess-blue-pawn: url("../../../assets/img/chess_blue.svg");
+$chess-current-pawn: url("../../../assets/img/chess_current.svg");
+$exit-game-icon: url("../../../assets/icons/move-item.svg");

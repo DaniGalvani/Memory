@@ -10,3 +10,12 @@
   max-width: 1440px;
   margin-inline: auto;
 }
+
+@mixin card-grid($card-width) {
+  grid-template-columns: repeat(4, minmax(0, $card-width));
+
+  &[data-card-count="24"],
+  &[data-card-count="36"] {
+    grid-template-columns: repeat(6, minmax(0, $card-width));
+  }
+}

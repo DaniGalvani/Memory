@@ -1,19 +1,30 @@
 import './styles/pages/settings.scss';
 
-const settingsOptions = document.querySelectorAll<HTMLInputElement>('input[name="board-size"], input[name="player"]');
+const settingsOptions = document.querySelectorAll<HTMLInputElement>('.settings-options input[type="radio"]');
 const startLink = document.querySelector<HTMLAnchorElement>('.btn-start');
 const boardSizeLabel = document.getElementById('board-size');
+const themeLabel = document.getElementById('game-theme');
 const playerLabel = document.getElementById('player');
 const settingsActions = document.getElementById('set-actions');
 let selectionVisible = false;
 
 function updateSettings() {
+  const selectedTheme = document.querySelector<HTMLInputElement>('input[name="themes"]:checked');
   const selectedSize = document.querySelector<HTMLInputElement>('input[name="board-size"]:checked');
   const selectedPlayer = document.querySelector<HTMLInputElement>('input[name="player"]:checked');
   const cardCount = selectedSize?.value ?? '16';
 
   if (startLink) {
-    startLink.href = `./playboard.html?cards=${cardCount}`;
+    const parameters = new URLSearchParams({
+      cards: cardCount,
+      theme: selectedTheme?.value ?? 'theme1',
+      player: selectedPlayer?.value ?? 'blue',
+    });
+    startLink.href = `./playboard.html?${parameters}`;
+  }
+
+  if (themeLabel) {
+    themeLabel.textContent = selectionVisible ? selectedTheme?.labels?.[0]?.textContent ?? 'Game theme' : 'Game theme';
   }
 
   if (boardSizeLabel) {
