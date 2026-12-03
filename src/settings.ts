@@ -1,7 +1,7 @@
 import './styles/pages/settings.scss';
 
-const settingsOptions = document.querySelectorAll<HTMLInputElement>('.settings-options input[type="radio"]');
-const startLink = document.querySelector<HTMLAnchorElement>('.btn-start');
+const settingsForm = document.querySelector<HTMLFormElement>('#game-settings')!;
+const startButton = document.querySelector<HTMLButtonElement>('.btn-start')!;
 const boardSizeLabel = document.getElementById('board-size');
 const themeLabel = document.getElementById('game-theme');
 const playerLabel = document.getElementById('player');
@@ -9,49 +9,57 @@ const settingsActions = document.getElementById('set-actions');
 let selectionVisible = false;
 
 function updateSettings() {
-  const selectedTheme = document.querySelector<HTMLInputElement>('input[name="themes"]:checked');
-  const selectedSize = document.querySelector<HTMLInputElement>('input[name="board-size"]:checked');
-  const selectedPlayer = document.querySelector<HTMLInputElement>('input[name="player"]:checked');
-  const cardCount = selectedSize?.value ?? '16';
-
-  if (startLink) {
-    const parameters = new URLSearchParams({
-      cards: cardCount,
-      theme: selectedTheme?.value ?? 'theme1',
-      player: selectedPlayer?.value ?? 'blue',
-    });
-    startLink.href = `./playboard.html?${parameters}`;
-  }
+  startButton.disabled = !settingsForm.checkValidity();
+  const selectedTheme = settingsForm.querySelector<HTMLInputElement>('input[name="theme"]:checked');
+  const selectedSize = settingsForm.querySelector<HTMLInputElement>('input[name="cards"]:checked');
+  const selectedPlayer = settingsForm.querySelector<HTMLInputElement>('input[name="player"]:checked');
 
   if (themeLabel) {
     themeLabel.textContent = selectionVisible ? selectedTheme?.labels?.[0]?.textContent ?? 'Game theme' : 'Game theme';
   }
 
   if (boardSizeLabel) {
-    boardSizeLabel.textContent = selectionVisible ? `Board-${cardCount} Cards` : 'Board size';
+    boardSizeLabel.textContent = selectionVisible && selectedSize ? `Board-${selectedSize.value} Cards` : 'Board size';
   }
 
   if (playerLabel) {
-    const playerName = selectedPlayer?.id === 'player-orange' ? 'Orange Player' : 'Blue Player';
-    playerLabel.textContent = selectionVisible ? playerName : 'Player';
+    const playerName = selectedPlayer?.value === 'orange' ? 'Orange Player' : 'Blue Player';
+    playerLabel.textContent = selectionVisible && selectedPlayer ? playerName : 'Player';
   }
 }
 
+function getSummaryItemSize(item: Element) {
+  const { width, height } = getComputedStyle(item);
+  return { width, height };
+}
+
 settingsActions?.addEventListener('click', (event) => {
-  if (event.target instanceof Element && event.target.closest('.btn-start')) return;
+  if (selectionVisible || (event.target instanceof Element && event.target.closest('.btn-start'))) return;
+
+  const items = Array.from(settingsActions.querySelectorAll('.settings-summary > *'), item => ({
+    item,
+    previousSize: getSummaryItemSize(item),
+  }));
 
   selectionVisible = true;
   settingsActions.classList.add('is-selected');
   updateSettings();
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  for (const { item, previousSize } of items) {
+    item.animate([previousSize, getSummaryItemSize(item)], {
+      duration: 300,
+      easing: 'cubic-bezier(0.16, 0.9, 0.3, 1.25)',
+    });
+  }
 });
 
-settingsOptions.forEach((option) => {
-  option.addEventListener('change', updateSettings);
-});
+settingsForm.addEventListener('change', updateSettings);
 
-startLink?.addEventListener('click', () => {
-  const selectedSize = document.querySelector<HTMLInputElement>('input[name="board-size"]:checked');
-  localStorage.setItem('cardCount', selectedSize?.value ?? '16');
+settingsForm.addEventListener('submit', () => {
+  const cardCount = new FormData(settingsForm).get('cards');
+  if (typeof cardCount === 'string') localStorage.setItem('cardCount', cardCount);
 });
 
 updateSettings();

@@ -20,13 +20,14 @@ body {
 
 .main-container {
   @include mixin.center-flex();
+  --settings-gutter: clamp(100px, calc(50% - 550px), 170px);
   margin-top: 114px;
 }
 
 .container {
   @include mixin.center-flex(column, flex-start, flex-start);
   width: 100%;
-  padding-inline: 170px;
+  padding-inline: var(--settings-gutter);
 
   .headline {
     font-size: fonts.$font-size-xl;
@@ -44,9 +45,8 @@ body {
   font-family: "Almarai", sans-serif;
   width: 100%;
   min-height: 539px;
-  padding-inline: 170px;
+  padding-inline: var(--settings-gutter);
   margin-top: 62px;
-  margin-left: 20px;
 
   .settings-preview {
     @include mixin.center-flex(column, flex-start, flex-end);
@@ -56,18 +56,18 @@ body {
 
   .settings-actions {
     flex-shrink: 0;
-    align-self: flex-start;
-    @include mixin.center-flex(row, flex-start, center);
+    align-self: center;
+    @include mixin.center-flex(row);
     width: max-content;
     min-width: 576px;
     height: 81px;
     background-color: colors.$settings-panel;
     padding-inline: 20px;
-    transition: padding-right 0.3s ease-in-out;
+    transition: padding-inline 0.3s ease-in-out;
     cursor: pointer;
 
-    &:has(a:hover, a:focus-visible) {
-      padding-right: calc(20px + vars.$start-width * (vars.$start-scale - 1));
+    &:has(.btn-start:enabled:is(:hover, :focus-visible)) {
+      padding-inline: calc(20px + vars.$start-width * (vars.$start-scale - 1) / 2);
     }
 
     .settings-items {
@@ -86,6 +86,12 @@ body {
         white-space: nowrap;
         cursor: pointer;
 
+        > span {
+          flex-shrink: 0;
+          justify-content: flex-start;
+          overflow: clip;
+        }
+
         &:focus-visible {
           outline: 2px solid currentColor;
           outline-offset: 4px;
@@ -99,14 +105,9 @@ body {
       }
 
       .btn-start {
-        transform-origin: left center;
         transition: transform 0.3s ease-in-out, background-color 0.2s ease;
         width: vars.$start-width;
         flex-shrink: 0;
-
-        img {
-          transition: transform 0.3s ease-in-out;
-        }
       }
     }
 
@@ -119,6 +120,7 @@ body {
 
   .theme-visual {
     width: 420px;
+    max-width: 100%;
     height: auto;
     object-fit: contain;
     margin-bottom: 45px;
@@ -221,4 +223,46 @@ body {
 
 .board-size {
   margin-bottom: 0;
+}
+
+@media (max-width: 75rem) {
+  .main-container {
+    --settings-gutter: clamp(16px, 3vw, 32px);
+  }
+
+  .container-content {
+    flex-wrap: wrap;
+    gap: 32px;
+
+    .settings-preview {
+      flex: 1 1 48rem;
+      align-items: center;
+    }
+  }
+}
+
+@media (max-width: 52rem) {
+  .container-content .settings-actions {
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 81px;
+    padding-block: 10px;
+
+    .settings-items {
+      flex-direction: column;
+    }
+  }
+}
+
+@media (max-width: 42rem) {
+  .container-content .settings-actions {
+    .settings-items .settings-summary {
+      flex-direction: column;
+    }
+
+    .settings-separator {
+      display: none;
+    }
+  }
 }

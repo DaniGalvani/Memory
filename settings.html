@@ -13,14 +13,14 @@
         </h1>
       </div>
       <div class="container-content">
-        <div class="settings-options">
+        <form class="settings-options" id="game-settings" action="./playboard.html" method="get" autocomplete="off">
           <h3>
             <img src="./assets/icons/palette.svg" alt="Palette icon" />Game
             themes
           </h3>
           <div class="game-themes">
             <span class="theme-options-hv">
-              <input type="radio" name="themes" id="code-themes" value="theme1" checked/>
+              <input type="radio" name="theme" id="code-themes" value="theme1" required />
               <label for="code-themes">Code vibes theme</label>
               <img
                 class="theme-line"
@@ -29,7 +29,7 @@
               />
             </span>
             <span class="theme-options-hv">
-              <input type="radio" name="themes" id="gaming-themes" value="theme2" />
+              <input type="radio" name="theme" id="gaming-themes" value="theme2" />
               <label for="gaming-themes">Gaming theme</label>
               <img
                 class="theme-line"
@@ -38,7 +38,7 @@
               />
             </span>
             <span class="theme-options-hv">
-              <input type="radio" name="themes" id="project-themes" value="theme3" />
+              <input type="radio" name="theme" id="project-themes" value="theme3" />
               <label for="project-themes">DA Project theme</label>
               <img
                 class="theme-line"
@@ -47,7 +47,7 @@
               />
             </span>
             <span class="theme-options-hv">
-              <input type="radio" name="themes" id="foods-themes" value="theme4" />
+              <input type="radio" name="theme" id="foods-themes" value="theme4" />
               <label for="foods-themes">Foods theme</label>
               <img
                 class="theme-line"
@@ -62,7 +62,7 @@
           </h3>
           <div class="choose-player">
             <span class="theme-options">
-              <input type="radio" name="player" id="player-blue" value="blue" checked/>
+              <input type="radio" name="player" id="player-blue" value="blue" required />
               <label for="player-blue">Blue player</label>
               <img
                 class="theme-line"
@@ -85,7 +85,7 @@
           </h3>
           <div class="board-size">
             <span class="theme-options">
-              <input type="radio" name="board-size" id="small-board" value="16" checked/>
+              <input type="radio" name="cards" id="small-board" value="16" required />
               <label for="small-board">16 cards</label>
               <img
                 class="theme-line"
@@ -94,7 +94,7 @@
               />
             </span>
             <span class="theme-options">
-              <input type="radio" name="board-size" id="medium-board" value="24" />
+              <input type="radio" name="cards" id="medium-board" value="24" />
               <label for="medium-board">24 cards</label>
               <img
                 class="theme-line"
@@ -103,7 +103,7 @@
               />
             </span>
             <span class="theme-options">
-              <input type="radio" name="board-size" id="large-board" value="36" />
+              <input type="radio" name="cards" id="large-board" value="36" />
               <label for="large-board">36 cards</label>
               <img
                 class="theme-line"
@@ -112,7 +112,7 @@
               />
             </span>
           </div>
-        </div>
+        </form>
         <div class="settings-preview">
           <img
             class="theme-visual"
@@ -128,7 +128,7 @@
                 <img class="settings-separator" src="./assets/icons/Line 7.svg" alt="" />
                 <span id="board-size">Board size</span>
               </button>
-              <a class="btn-start" href="./playboard.html"><img src="./assets/icons/smart_display.svg" alt="Start icon" />Start</a>
+              <button class="btn-start" type="submit" form="game-settings" disabled>Start</button>
             </div>
           </div>
         </div>

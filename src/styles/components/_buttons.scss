@@ -94,7 +94,8 @@
 
 .btn-start {
   @include mixin.center-flex(row, space-between, center);
-  text-decoration: none;
+  border: 0;
+  cursor: pointer;
   color: colors.$text-dark;
   font-weight: bold;
   background-color: colors.$btn-start;
@@ -105,11 +106,25 @@
   width: 126px;
   height: 53px;
 
-  &:hover,
-  &:focus-visible {
+  &::before {
+    content: "";
+    width: 24px;
+    height: 24px;
+    background-color: currentColor;
+    mask: url("../../../assets/icons/smart_display.svg") center / contain no-repeat;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  &:disabled {
+    background-color: colors.$btn-start-disabled;
+    color: colors.$btn-start-disabled-text;
+    cursor: default;
+  }
+
+  &:enabled:is(:hover, :focus-visible) {
     transform: scale(vars.$start-scale);
 
-    img {
+    &::before {
       transform: rotate(-12deg);
     }
   }

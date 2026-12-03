@@ -1,10 +1,10 @@
 @use "/src/styles/abstract/mixin" as mixin;
 @use "../base/variables" as vars;
 @use "../themes/theme1" as theme1;
-@use "../themes/theme2";
-@use "../themes/theme3";
-@use "../themes/theme4";
-@use "../components/chess-header";
+@use "../themes/theme2" as theme2;
+@use "../themes/theme3" as theme3;
+@use "../themes/theme4" as theme4;
+@use "../components/chess-header" as chess-header;
 
 * {
   margin: 0;
