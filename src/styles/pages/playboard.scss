@@ -99,10 +99,99 @@ body {
     padding: 16px 24px;
     cursor: pointer;
 
-    img {
+    &__icon {
       margin-right: 10px;
       width: 30px;
       height: 30px;
+
+      &::before {
+        content: "";
+        display: block;
+        height: 100%;
+        background-color: currentColor;
+        mask: vars.$exit-game-icon center / contain no-repeat;
+      }
+    }
+  }
+}
+
+.quit-dialog {
+  width: 539px;
+  max-width: calc(100% - 32px);
+  min-height: min(270px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 40px min(40px, 5vw);
+  border: 0;
+  text-align: center;
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.55);
+  }
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 24px;
+  }
+
+  button {
+    min-height: 56px;
+    padding: 0 24px;
+    cursor: pointer;
+  }
+}
+
+html:has(.game-over[open]) {
+  overflow: hidden;
+}
+
+.game-over {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 16px 16px clamp(16px, 10vh, 104px);
+  text-align: center;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    gap: clamp(24px, 9vh, 96px);
+  }
+
+  &__scores {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px clamp(12px, 3vw, 32px);
+    margin-top: 24px;
+    padding: 16px 20px;
+  }
+
+  &__blue, &__orange {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    &::before {
+      content: "";
+      width: 24px;
+      height: 20px;
+      background-color: currentColor;
+      mask: vars.$player-label-icon center / contain no-repeat;
     }
   }
 }

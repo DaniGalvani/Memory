@@ -55,19 +55,29 @@ body {
   }
 
   .settings-actions {
+    $padding: 20px;
+
     flex-shrink: 0;
     align-self: center;
     @include mixin.center-flex(row);
     width: max-content;
-    min-width: 576px;
     height: 81px;
     background-color: colors.$settings-panel;
-    padding-inline: 20px;
+    padding-inline: $padding;
     transition: padding-inline 0.3s ease-in-out;
     cursor: pointer;
 
-    &:has(.btn-start:enabled:is(:hover, :focus-visible)) {
-      padding-inline: calc(20px + vars.$start-width * (vars.$start-scale - 1) / 2);
+    @media (width > 52rem) {
+      box-sizing: content-box;
+      min-width: 576px - 2 * $padding;
+
+      &:has(.btn-start:enabled:is(:hover, :focus-visible)) {
+        padding-inline-end: $padding + vars.$start-growth;
+      }
+
+      .btn-start {
+        transform-origin: left center;
+      }
     }
 
     .settings-items {
@@ -106,7 +116,6 @@ body {
 
       .btn-start {
         transition: transform 0.3s ease-in-out, background-color 0.2s ease;
-        width: vars.$start-width;
         flex-shrink: 0;
       }
     }
@@ -243,14 +252,22 @@ body {
 
 @media (max-width: 52rem) {
   .container-content .settings-actions {
-    min-width: 0;
     max-width: 100%;
     height: auto;
     min-height: 81px;
     padding-block: 10px;
+    transition: padding-block-end 0.3s ease-in-out;
+
+    &:has(.btn-start:enabled:is(:hover, :focus-visible)) {
+      padding-block-end: 10px + vars.$start-height * (vars.$start-scale - 1);
+    }
 
     .settings-items {
       flex-direction: column;
+
+      .btn-start {
+        transform-origin: center top;
+      }
     }
   }
 }

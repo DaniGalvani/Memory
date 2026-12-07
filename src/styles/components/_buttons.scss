@@ -103,8 +103,8 @@
   font-size: fonts.$font-size-xs;
   font-family: "Red Rose", sans-serif;
   padding: 20px;
-  width: 126px;
-  height: 53px;
+  width: vars.$start-width;
+  height: vars.$start-height;
 
   &::before {
     content: "";

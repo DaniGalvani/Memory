@@ -53,6 +53,74 @@ body {
   }
 }
 
+.theme1 .quit-dialog {
+  background-color: colors.$white;
+  color: colors.$primary-color;
+  font-family: "Red Rose", sans-serif;
+
+  h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  button {
+    border: 0;
+    font: 700 #{fonts.$font-size-xs}/1.2 "Red Rose", sans-serif;
+
+    &:focus-visible {
+      outline: 2px solid colors.$primary-color;
+      outline-offset: 3px;
+    }
+  }
+
+  &__back {
+    background-color: #66cfbb;
+    color: colors.$white;
+
+    &:hover {
+      background-color: #94dccf;
+      box-shadow: inset 0 0 0 3px #30bfa5;
+    }
+  }
+
+  &__exit {
+    background-color: rgba(colors.$theme1-exit-outline, 0.09);
+    box-shadow: inset 0 0 0 2px colors.$theme1-exit-outline;
+    color: colors.$theme1-exit-outline;
+
+    &:hover {
+      background-color: rgba(colors.$theme1-exit-outline, 0.2);
+      color: #267c6d;
+    }
+  }
+}
+
+.theme1 .game-over {
+  border: 0;
+  background-color: colors.$primary-color;
+  color: colors.$text-color;
+  font: 400 clamp(20px, 1.8vw, 26px)/1.2 "Red Rose Regular", sans-serif;
+
+  h1 {
+    font: 700 clamp(48px, 13.2vw, 190px)/1 "Red Rose", sans-serif;
+    color: colors.$theme1-exit-outline;
+    text-shadow: -3px -2px 0 #c2f6ec, -4px 1px 8px rgba(colors.$theme1-exit-outline, 0.55);
+  }
+
+  &__scores {
+    background-color: colors.$secondary-color;
+    font: 700 clamp(20px, 1.65vw, 24px)/1.25 "Red Rose", sans-serif;
+  }
+
+  &__blue {
+    color: colors.$blue-color;
+  }
+
+  &__orange {
+    color: colors.$orange-color;
+  }
+}
+
 .card {
   background-color: colors.$transparent;
   border: none;

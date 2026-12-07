@@ -1,6 +1,7 @@
 $start-scale: 1.15;
 $start-width: 126px;
-$start-growth: 0px;
+$start-height: 53px;
+$start-growth: $start-width * ($start-scale - 1);
 
 $default-card-width: 120px;
 $card-grid-gap: clamp(4px, 1.5vw, 16px);

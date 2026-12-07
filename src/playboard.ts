@@ -118,6 +118,53 @@ function createCardPairs(cardCount: number, images: string[]): string[] {
   return shuffleCards([...selectedImages, ...selectedImages]);
 }
 
+type Player = "blue" | "orange";
+
+function showGameOver(scores: Record<Player, number>) {
+  document.getElementById("final-blue")!.textContent = String(scores.blue);
+  document.getElementById("final-orange")!.textContent = String(scores.orange);
+  document.querySelector<HTMLDialogElement>("#game-over")!.showModal();
+}
+
+function enablePairMatching(board: HTMLElement, player: Player, theme: keyof typeof cardImagesByTheme) {
+  const score = document.querySelector<HTMLElement>(`.points-${player}`)!;
+  const scores = { blue: 0, orange: 0 };
+  let firstCard: HTMLButtonElement | null = null;
+  let waitingForFlipBack = false;
+
+  board.addEventListener("click", (event) => {
+    if (waitingForFlipBack || !(event.target instanceof Element)) return;
+    const card = event.target.closest<HTMLButtonElement>(".card");
+    if (!card || card.disabled || card === firstCard) return;
+
+    card.classList.add("flipped");
+    if (!firstCard) {
+      firstCard = card;
+      return;
+    }
+
+    const previousCard = firstCard;
+    firstCard = null;
+    if (previousCard.querySelector("img")!.src === card.querySelector("img")!.src) {
+      previousCard.disabled = true;
+      card.disabled = true;
+      scores[player] += 1;
+      score.textContent = String(scores[player]);
+      if ((theme === "theme1" || theme === "theme2") && !board.querySelector(".card:enabled")) {
+        window.setTimeout(() => showGameOver(scores), 500);
+      }
+      return;
+    }
+
+    waitingForFlipBack = true;
+    window.setTimeout(() => {
+      previousCard.classList.remove("flipped");
+      card.classList.remove("flipped");
+      waitingForFlipBack = false;
+    }, 1000);
+  });
+}
+
 function init() {
   if (playcards) {
     const parameters = new URLSearchParams(window.location.search);
@@ -126,6 +173,15 @@ function init() {
     const player = parameters.get("player") === "orange" ? "orange" : "blue";
     document.body.classList.add(theme, `player-${player}`);
     document.querySelector(".player-marker")?.setAttribute("aria-label", player === "orange" ? "Orange player" : "Blue player");
+
+    const dialog = document.querySelector<HTMLDialogElement>("#quit-dialog")!;
+    if (theme === "theme2" || theme === "theme4") {
+      dialog.querySelector(".quit-dialog__back")!.textContent = "No, back to game";
+    }
+    if (theme === "theme2") {
+      dialog.querySelector(".quit-dialog__exit")!.textContent = "Yes, quit game";
+    }
+    document.querySelector(".game-exit")?.addEventListener("click", () => dialog.showModal());
 
     if (parameters.get("cards") === "32") {
       parameters.set("cards", "36");
@@ -147,13 +203,6 @@ function init() {
       </button>
     `).join("");
 
-    playcards.addEventListener("click", (event) => {
-      const card = (event.target as HTMLElement).closest(
-        ".card",
-      ) as HTMLButtonElement;
-      if (card) {
-        card.classList.toggle("flipped");
-      }
-    });
+    enablePairMatching(playcards, player, theme);
   }
 }

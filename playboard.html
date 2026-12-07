@@ -16,11 +16,28 @@
             </div>
             <div class="current-player" id="currentplayer">Current player: <span class="player-marker" id="player" role="img" aria-label="Blue player"></span></div>
           </div>
-          <button class="game-exit"><img src="./assets/icons/move-item.svg" alt="Exit game">Exit game</button>
+          <button class="game-exit" type="button"><span class="game-exit__icon" aria-hidden="true"></span>Exit game</button>
         </header>
         <section class="play-cards" id="playcards"></section>
       </div>
     </main>
+    <dialog class="quit-dialog" id="quit-dialog" aria-labelledby="quit-title" lang="en">
+      <h2 id="quit-title">Are you sure you want to quit the game?</h2>
+      <form class="quit-dialog__actions" action="./index.html">
+        <button type="submit" formmethod="dialog" class="quit-dialog__back" autofocus>Back to game</button>
+        <button type="submit" class="quit-dialog__exit">Exit game</button>
+      </form>
+    </dialog>
+    <dialog class="game-over" id="game-over" aria-labelledby="game-over-title" aria-describedby="final-scores" lang="en">
+      <h1 id="game-over-title">Game over</h1>
+      <div id="final-scores">
+        <p>Final score</p>
+        <div class="game-over__scores">
+          <span class="game-over__blue"><span class="game-over__name">Blue</span> <span id="final-blue"></span></span>
+          <span class="game-over__orange"><span class="game-over__name">Orange</span> <span id="final-orange"></span></span>
+        </div>
+      </div>
+    </dialog>
     <script type="module" src="./src/playboard.ts"></script>
   </body>
 </html>

@@ -29,13 +29,66 @@
       font: inherit;
       font-size: fonts.$font-size-xs;
 
-      &::before {
+      .game-exit__icon {
         width: vars.$theme3-exit-icon-size;
         height: vars.$theme3-exit-icon-size;
       }
 
       &:hover, &:focus-visible {
-        box-shadow: inset 0 0 0 2px colors.$theme3-ink;
+        background-color: colors.$theme3-ink;
+        color: colors.$white;
+        box-shadow: 3px 4px 4px rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+
+  .quit-dialog {
+    width: 456px;
+    min-height: min(253px, calc(100% - 32px));
+    border-radius: 20px;
+    background-color: #f0f6f8;
+    color: #294e5e;
+    font-family: fonts.$theme3-font-family;
+
+    h2 {
+      align-self: center;
+      max-width: 350px;
+      font-size: 28px;
+      line-height: 40px;
+    }
+
+    button {
+      min-height: 43px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 10px;
+      box-shadow: 3px 4px 4px rgba(0, 0, 0, 0.16);
+      font: 700 16px / 1.25 fonts.$theme3-font-family;
+
+      &:focus-visible {
+        outline: 2px solid colors.$theme3-ink;
+        outline-offset: 3px;
+      }
+    }
+
+    &__back {
+      background-color: colors.$theme3-exit-background;
+      color: colors.$theme3-ink;
+
+      &:hover {
+        background-color: colors.$theme3-ink;
+        color: colors.$white;
+        box-shadow: none;
+      }
+    }
+
+    &__exit {
+      background-color: #ff8a80;
+      color: colors.$white;
+
+      &:hover {
+        background-color: #f05b4f;
+        box-shadow: none;
       }
     }
   }
