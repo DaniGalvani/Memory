@@ -96,6 +96,35 @@
     }
   }
 
+  .game-over {
+    padding-top: clamp(16px, 9vh, 92px);
+    background-color: colors.$theme4-accent;
+    font: fonts.$theme4-current-weight clamp(20px, 2.95vw, 42px)/1.25 fonts.$theme4-font-family;
+
+    &[open] {
+      gap: clamp(28px, 13.5vh, 138px);
+    }
+
+    h1 {
+      font-size: clamp(36px, 9vw, 130px);
+      font-weight: inherit;
+      line-height: 1;
+      text-shadow: 0 0.035em 0.025em rgba(0, 0, 0, 0.3);
+    }
+
+    &__scores {
+      min-width: 6.1em;
+      gap: 1em;
+      margin-top: 0.35em;
+      padding: 0.5em 0.8em;
+      font: fonts.$theme4-accent-weight clamp(20px, 2.5vw, 36px)/1.15 fonts.$theme4-accent-font-family;
+    }
+
+    &__blue, &__orange {
+      gap: 0.22em;
+    }
+  }
+
   .play-cards {
     @include mixin.card-grid(vars.$theme4-card-size);
     row-gap: vars.$theme4-row-gap;

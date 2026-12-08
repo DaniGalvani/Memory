@@ -15,7 +15,7 @@
               <div class="score-blue"><img src="./assets/img/blue.svg" alt="Blue player"><span class="points-blue">0</span></div>
               <div class="score-orange"><img src="./assets/img/orange.svg" alt="Orange player"><span class="points-orange">0</span></div>
             </div>
-            <div class="current-player" id="currentplayer">Current player: <span class="player-marker" id="player" role="img" aria-label="Blue player"></span></div>
+            <div class="current-player" id="currentplayer" role="status">Current player: <span class="player-marker" id="player" role="img" aria-label="Blue player"></span></div>
           </div>
           <button class="game-exit" type="button"><span class="game-exit__icon" aria-hidden="true"></span>Exit game</button>
         </header>
@@ -38,6 +38,14 @@
           <span class="game-over__orange"><span class="game-over__name">Orange</span> <span id="final-orange"></span></span>
         </div>
       </div>
+    </dialog>
+    <dialog class="winner" id="winner" aria-labelledby="winner-title" lang="en">
+      <h1 id="winner-title">
+        <span class="winner__intro"></span>
+        <span id="winner-name"></span>
+      </h1>
+      <div class="winner__figure" aria-hidden="true"></div>
+      <a class="winner__start" href="./index.html">Back to start</a>
     </dialog>
     <script type="module" src="./src/playboard.ts"></script>
   </body>

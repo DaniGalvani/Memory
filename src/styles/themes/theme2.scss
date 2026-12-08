@@ -121,10 +121,7 @@
   }
 
   .game-over {
-    padding-bottom: clamp(16px, 6vh, 64px);
-    border: 0;
     background-color: colors.$theme2-background;
-    color: colors.$white;
     font: fonts.$theme2-label-weight clamp(20px, 2vw, 29px)/1.25 fonts.$theme2-font-family;
 
     &[open] {
@@ -137,7 +134,6 @@
       font-weight: 900;
       line-height: 1;
       letter-spacing: 0.075em;
-      text-transform: uppercase;
     }
 
     p {
@@ -150,44 +146,13 @@
       margin-top: 16px;
       padding: 12px 16px;
       border-radius: vars.$chess-header-radius;
-      background-color: colors.$white;
       font-size: clamp(28px, 2.8vw, 40px);
       font-weight: fonts.$theme2-score-weight;
       line-height: 1.05;
     }
 
-    &__name {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-
     &__blue, &__orange {
       gap: 8px;
-
-      &::before {
-        width: 0.65em;
-        height: 0.82em;
-      }
-    }
-
-    &__orange {
-      order: -1;
-      color: colors.$pawn-orange;
-
-      &::before {
-        mask-image: vars.$chess-orange-pawn;
-      }
-    }
-
-    &__blue {
-      color: colors.$pawn-blue;
-
-      &::before {
-        mask-image: vars.$chess-blue-pawn;
-      }
     }
   }
 

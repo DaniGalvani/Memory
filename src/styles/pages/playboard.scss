@@ -1,5 +1,6 @@
 @use "/src/styles/abstract/mixin" as mixin;
 @use "../base/variables" as vars;
+@use "../base/colors";
 @use "../themes/theme1" as theme1;
 @use "../themes/theme2" as theme2;
 @use "../themes/theme3" as theme3;
@@ -150,24 +151,30 @@ body {
   }
 }
 
-html:has(.game-over[open]) {
+html:has(.game-over[open], .winner[open]) {
   overflow: hidden;
 }
 
-.game-over {
+.game-over, .winner {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   max-width: none;
   max-height: none;
-  padding: 16px 16px clamp(16px, 10vh, 104px);
   text-align: center;
 
   &[open] {
     display: flex;
     flex-direction: column;
     align-items: center;
+  }
+}
+
+.game-over {
+  padding: 16px 16px clamp(16px, 10vh, 104px);
+
+  &[open] {
     justify-content: safe center;
     gap: clamp(24px, 9vh, 96px);
   }
@@ -192,6 +199,99 @@ html:has(.game-over[open]) {
       height: 20px;
       background-color: currentColor;
       mask: vars.$player-label-icon center / contain no-repeat;
+    }
+  }
+}
+
+.winner {
+  padding: min(31.45vh, 322px) 16px 24px;
+
+  &[open] {
+    gap: clamp(20px, 6.25vh, 64px);
+  }
+
+  &__intro {
+    display: block;
+    margin-bottom: clamp(4px, 0.8vh, 8px);
+  }
+
+  &__figure {
+    flex: none;
+    width: min(100%, 353px);
+    height: clamp(88px, 24.42vh, 250px);
+  }
+
+  &__start {
+    padding: 0.65em 1em;
+  }
+
+  &[data-result="draw"] {
+    justify-content: safe center;
+    padding-block: min(2.5vh, 26px) 0;
+    gap: min(3.5vh, 36px);
+
+    .winner__intro {
+      margin: 0;
+    }
+
+    .winner__figure {
+      height: min(27.64vh, 283px);
+    }
+
+    .winner__start {
+      margin-top: min(2.15vh, 22px);
+    }
+  }
+
+  @media (max-height: 500px) {
+    padding-block: 21vh 8px;
+
+    &[open] {
+      gap: 8px;
+    }
+  }
+}
+
+:is(.theme2, .theme3, .theme4) .game-over {
+  padding-bottom: clamp(16px, 6vh, 64px);
+  border: 0;
+  color: colors.$white;
+
+  h1 {
+    text-transform: uppercase;
+  }
+
+  &__scores {
+    background-color: colors.$white;
+  }
+
+  &__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  &__blue::before, &__orange::before {
+    width: 0.65em;
+    height: 0.82em;
+  }
+
+  &__orange {
+    order: -1;
+    color: colors.$pawn-orange;
+
+    &::before {
+      mask-image: vars.$chess-orange-pawn;
+    }
+  }
+
+  &__blue {
+    color: colors.$pawn-blue;
+
+    &::before {
+      mask-image: vars.$chess-blue-pawn;
     }
   }
 }

@@ -96,6 +96,7 @@ function isTheme(value: string): value is keyof typeof cardImagesByTheme {
 }
 
 const playcards = document.getElementById("playcards");
+const winnerDelayMs = 2000;
 
 init();
 
@@ -120,18 +121,46 @@ function createCardPairs(cardCount: number, images: string[]): string[] {
 
 type Player = "blue" | "orange";
 
+function showWinner(scores: Record<Player, number>) {
+  const winner = document.querySelector<HTMLDialogElement>("#winner")!;
+  let result: Player | "draw" = "draw";
+  if (scores.blue !== scores.orange) {
+    result = scores.blue > scores.orange ? "blue" : "orange";
+  }
+  winner.dataset.result = result;
+  winner.querySelector(".winner__intro")!.textContent = result === "draw" ? "It’s a" : "The winner is";
+  document.getElementById("winner-name")!.textContent = result === "draw" ? "Draw" : `${result} player`;
+  winner.showModal();
+}
+
 function showGameOver(scores: Record<Player, number>) {
   document.getElementById("final-blue")!.textContent = String(scores.blue);
   document.getElementById("final-orange")!.textContent = String(scores.orange);
-  document.querySelector<HTMLDialogElement>("#game-over")!.showModal();
+  const gameOver = document.querySelector<HTMLDialogElement>("#game-over")!;
+  gameOver.showModal();
+
+  if (document.body.classList.contains("theme1")) {
+    const timer = window.setTimeout(() => gameOver.close(), winnerDelayMs);
+    gameOver.addEventListener("close", () => {
+      window.clearTimeout(timer);
+      showWinner(scores);
+    }, { once: true });
+  }
 }
 
-function enablePairMatching(board: HTMLElement, player: Player, theme: keyof typeof cardImagesByTheme) {
-  const score = document.querySelector<HTMLElement>(`.points-${player}`)!;
+function showCurrentPlayer(player: Player) {
+  document.body.classList.toggle("player-blue", player === "blue");
+  document.body.classList.toggle("player-orange", player === "orange");
+  document.querySelector(".player-marker")?.setAttribute("aria-label", player === "orange" ? "Orange player" : "Blue player");
+}
+
+function enablePairMatching(board: HTMLElement, startingPlayer: Player) {
+  let currentPlayer = startingPlayer;
   const scores = { blue: 0, orange: 0 };
   let firstCard: HTMLButtonElement | null = null;
   let waitingForFlipBack = false;
 
+  showCurrentPlayer(currentPlayer);
   board.addEventListener("click", (event) => {
     if (waitingForFlipBack || !(event.target instanceof Element)) return;
     const card = event.target.closest<HTMLButtonElement>(".card");
@@ -148,9 +177,9 @@ function enablePairMatching(board: HTMLElement, player: Player, theme: keyof typ
     if (previousCard.querySelector("img")!.src === card.querySelector("img")!.src) {
       previousCard.disabled = true;
       card.disabled = true;
-      scores[player] += 1;
-      score.textContent = String(scores[player]);
-      if ((theme === "theme1" || theme === "theme2") && !board.querySelector(".card:enabled")) {
+      scores[currentPlayer] += 1;
+      document.querySelector(`.points-${currentPlayer}`)!.textContent = String(scores[currentPlayer]);
+      if (!board.querySelector(".card:enabled")) {
         window.setTimeout(() => showGameOver(scores), 500);
       }
       return;
@@ -160,6 +189,8 @@ function enablePairMatching(board: HTMLElement, player: Player, theme: keyof typ
     window.setTimeout(() => {
       previousCard.classList.remove("flipped");
       card.classList.remove("flipped");
+      currentPlayer = currentPlayer === "blue" ? "orange" : "blue";
+      showCurrentPlayer(currentPlayer);
       waitingForFlipBack = false;
     }, 1000);
   });
@@ -171,8 +202,7 @@ function init() {
     const requestedTheme = parameters.get("theme") ?? "theme1";
     const theme = isTheme(requestedTheme) ? requestedTheme : "theme1";
     const player = parameters.get("player") === "orange" ? "orange" : "blue";
-    document.body.classList.add(theme, `player-${player}`);
-    document.querySelector(".player-marker")?.setAttribute("aria-label", player === "orange" ? "Orange player" : "Blue player");
+    document.body.classList.add(theme);
 
     const dialog = document.querySelector<HTMLDialogElement>("#quit-dialog")!;
     if (theme === "theme2" || theme === "theme4") {
@@ -203,6 +233,6 @@ function init() {
       </button>
     `).join("");
 
-    enablePairMatching(playcards, player, theme);
+    enablePairMatching(playcards, player);
   }
 }
