@@ -3,6 +3,7 @@
 @use "/src/styles/base/colors" as colors;
 @use "/src/styles/components/buttons" as buttons;
 @use "/src/styles/base/variables" as vars;
+@use "../layout/responsive";
 
 
 * {
@@ -234,52 +235,4 @@ body {
   margin-bottom: 0;
 }
 
-@media (max-width: 75rem) {
-  .main-container {
-    --settings-gutter: clamp(16px, 3vw, 32px);
-  }
-
-  .container-content {
-    flex-wrap: wrap;
-    gap: 32px;
-
-    .settings-preview {
-      flex: 1 1 48rem;
-      align-items: center;
-    }
-  }
-}
-
-@media (max-width: 52rem) {
-  .container-content .settings-actions {
-    max-width: 100%;
-    height: auto;
-    min-height: 81px;
-    padding-block: 10px;
-    transition: padding-block-end 0.3s ease-in-out;
-
-    &:has(.btn-start:enabled:is(:hover, :focus-visible)) {
-      padding-block-end: 10px + vars.$start-height * (vars.$start-scale - 1);
-    }
-
-    .settings-items {
-      flex-direction: column;
-
-      .btn-start {
-        transform-origin: center top;
-      }
-    }
-  }
-}
-
-@media (max-width: 42rem) {
-  .container-content .settings-actions {
-    .settings-items .settings-summary {
-      flex-direction: column;
-    }
-
-    .settings-separator {
-      display: none;
-    }
-  }
-}
+@include responsive.settings-page;

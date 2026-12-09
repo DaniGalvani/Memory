@@ -124,6 +124,78 @@
     }
   }
 
+  .winner {
+    padding: calc(min(18.75vh, 192px) + var(--widescreen-inset, 0px)) 16px 16px;
+    border: 0;
+    background-color: colors.$theme3-ink;
+    color: colors.$white;
+    font-family: "Almarai", sans-serif;
+
+    h1 {
+      font: 700 clamp(24px, 5.56vw, 80px)/1.2 fonts.$theme3-font-family;
+    }
+
+    &__intro {
+      font: 400 clamp(14px, 2.78vw, 40px)/1.2 "Almarai", sans-serif;
+    }
+
+    #winner-name {
+      text-transform: capitalize;
+    }
+
+    &__figure {
+      width: min(100%, 361px);
+      height: min(25.6vh, 262px);
+      margin-top: min(5.3vh, 54px);
+      background: center / contain no-repeat;
+    }
+
+    &[data-result="blue"] .winner__figure {
+      background-image: url("../../../assets/img/player_blue.svg");
+    }
+
+    &[data-result="orange"] .winner__figure {
+      background-image: url("../../../assets/img/player_orange.svg");
+    }
+
+    &[data-result="draw"] {
+      h1 {
+        font: 800 clamp(40px, 8.33vw, 120px)/1.2 "Almarai", sans-serif;
+      }
+
+      #winner-name {
+        color: #fd5b4f;
+        text-transform: uppercase;
+        text-shadow: 0 0.035em 0.025em rgba(0, 0, 0, 0.32);
+      }
+
+      .winner__figure {
+        height: min(28.22vh, 289px);
+        margin-top: min(1.56vh, 16px);
+        background-image: url("../../../assets/img/draw_img.svg");
+      }
+    }
+
+    &__start {
+      margin-top: min(5.5vh, 56px);
+      padding: 0.55em 1em;
+      border-radius: 0.5em;
+      background-color: colors.$theme3-exit-background;
+      color: colors.$theme3-ink;
+      font: 700 clamp(12px, 1.4vw, 20px)/1.3 fonts.$theme3-font-family;
+      text-decoration: none;
+
+      &:hover {
+        background-color: colors.$white;
+      }
+
+      &:focus-visible {
+        outline: 2px solid colors.$white;
+        outline-offset: 3px;
+      }
+    }
+  }
+
   .card {
     aspect-ratio: math.div(vars.$default-card-width, vars.$theme3-card-height);
     border-radius: vars.$theme3-card-radius;

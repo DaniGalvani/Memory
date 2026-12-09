@@ -139,13 +139,11 @@ function showGameOver(scores: Record<Player, number>) {
   const gameOver = document.querySelector<HTMLDialogElement>("#game-over")!;
   gameOver.showModal();
 
-  if (document.body.classList.contains("theme1")) {
-    const timer = window.setTimeout(() => gameOver.close(), winnerDelayMs);
-    gameOver.addEventListener("close", () => {
-      window.clearTimeout(timer);
-      showWinner(scores);
-    }, { once: true });
-  }
+  const timer = window.setTimeout(() => gameOver.close(), winnerDelayMs);
+  gameOver.addEventListener("close", () => {
+    window.clearTimeout(timer);
+    showWinner(scores);
+  }, { once: true });
 }
 
 function showCurrentPlayer(player: Player) {
@@ -210,6 +208,9 @@ function init() {
     }
     if (theme === "theme2") {
       dialog.querySelector(".quit-dialog__exit")!.textContent = "Yes, quit game";
+    }
+    if (theme !== "theme1") {
+      document.querySelector(".winner__start")!.textContent = "Home";
     }
     document.querySelector(".game-exit")?.addEventListener("click", () => dialog.showModal());
 

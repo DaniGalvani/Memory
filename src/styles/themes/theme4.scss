@@ -125,6 +125,82 @@
     }
   }
 
+  .winner {
+    padding: calc(min(18.75vh, 192px) + var(--widescreen-inset, 0px)) 16px 16px;
+    border: 0;
+    background-color: colors.$settings-panel;
+    color: colors.$theme4-ink;
+    font-family: fonts.$theme4-font-family;
+
+    h1 {
+      font-size: clamp(24px, min(5.56vw, 7.82vh), 80px);
+      font-weight: fonts.$theme4-current-weight;
+      line-height: 1.25;
+    }
+
+    &__intro {
+      font-size: clamp(14px, min(2.78vw, 3.91vh), 40px);
+      line-height: 1.4;
+    }
+
+    #winner-name {
+      text-transform: capitalize;
+    }
+
+    &__figure {
+      height: min(29.1vh, 298px);
+      max-width: 100%;
+      aspect-ratio: 260 / 298;
+      margin-top: min(6.64vh, 68px);
+      background: url("../../../assets/img/theme4_blue.svg") center / contain no-repeat;
+      box-shadow: 3px 4px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    &[data-result="orange"] .winner__figure {
+      background-image: url("../../../assets/img/theme4_orange.svg");
+    }
+
+    &[data-result="draw"] {
+      color: colors.$theme4-accent;
+
+      h1 {
+        font-size: clamp(40px, min(8.9vw, 12.5vh), 128px);
+        line-height: 1.5;
+      }
+
+      #winner-name {
+        text-transform: uppercase;
+      }
+
+      .winner__figure {
+        height: min(27.83vh, 285px);
+        aspect-ratio: 311 / 285;
+        margin-top: min(0.5vh, 5px);
+        background-image: url("../../../assets/img/theme4_draw.svg");
+      }
+    }
+
+    &__start {
+      margin-top: min(6.25vh, 64px);
+      padding: 0.65em 1.25em;
+      border-radius: vars.$theme4-exit-radius;
+      background-color: colors.$theme4-accent;
+      color: colors.$white;
+      box-shadow: 3px 4px 4px rgba(0, 0, 0, 0.2);
+      font: fonts.$theme4-accent-weight clamp(12px, 1.12vw, fonts.$theme4-exit-font-size)/1.4 fonts.$theme4-accent-font-family;
+      text-decoration: none;
+
+      &:hover {
+        background-color: colors.$theme4-ink;
+      }
+
+      &:focus-visible {
+        outline: 2px solid colors.$theme4-ink;
+        outline-offset: 3px;
+      }
+    }
+  }
+
   .play-cards {
     @include mixin.card-grid(vars.$theme4-card-size);
     row-gap: vars.$theme4-row-gap;

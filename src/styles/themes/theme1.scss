@@ -126,6 +126,11 @@ body {
   background: colors.$primary-color url("../../../assets/img/Confetti.svg") center top / min(86vw, 121vh, 1234px) auto no-repeat;
   color: colors.$text-color;
 
+  @media (min-width: vars.$desktop-width) {
+    background-image: url("../../../assets/img/Confetti_big.svg");
+    background-size: min(100%, 310vh, 3252px) auto;
+  }
+
   h1 {
     font: 700 clamp(32px, 4.17vw, 60px)/1.2 "Red Rose", sans-serif;
     text-transform: uppercase;
@@ -171,6 +176,10 @@ body {
 
   @media (max-height: 500px) {
     background-size: min(86vw, 79vh) auto;
+
+    @media (min-width: vars.$desktop-width) {
+      background-size: min(100%, 200vh) auto;
+    }
   }
 
   &__start {

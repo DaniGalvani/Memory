@@ -1,11 +1,12 @@
 @use "/src/styles/abstract/mixin" as mixin;
 @use "../base/variables" as vars;
-@use "../base/colors";
+@use "../base/colors" as colors;
 @use "../themes/theme1" as theme1;
 @use "../themes/theme2" as theme2;
 @use "../themes/theme3" as theme3;
 @use "../themes/theme4" as theme4;
 @use "../components/chess-header" as chess-header;
+@use "../layout/responsive" as responsive;
 
 * {
   margin: 0;
@@ -203,20 +204,26 @@ html:has(.game-over[open], .winner[open]) {
   }
 }
 
-.winner {
-  padding: min(31.45vh, 322px) 16px 24px;
+.winner__intro {
+  display: block;
+}
+
+.winner__figure {
+  flex: none;
+}
+
+.theme1 .winner {
+  padding: calc(min(31.45vh, 322px) + var(--widescreen-inset, 0px)) 16px 24px;
 
   &[open] {
     gap: clamp(20px, 6.25vh, 64px);
   }
 
   &__intro {
-    display: block;
     margin-bottom: clamp(4px, 0.8vh, 8px);
   }
 
   &__figure {
-    flex: none;
     width: min(100%, 353px);
     height: clamp(88px, 24.42vh, 250px);
   }
@@ -363,3 +370,5 @@ html:has(.game-over[open], .winner[open]) {
     transform: rotateY(180deg);
   }
 }
+
+@include responsive.playboard-page;
