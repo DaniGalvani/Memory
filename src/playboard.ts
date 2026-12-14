@@ -1,3 +1,7 @@
+/**
+ * @file Baut das Memory-Spielfeld auf und steuert die Spielzüge, die Punktevergabe
+ * und die Ergebnisanzeige für zwei Spieler.
+ */
 import "./styles/pages/playboard.scss";
 
 const cardImagesTheme1 = [
@@ -84,6 +88,7 @@ const cardImagesTheme4 = [
   "wrap.svg",
 ].map((filename) => new URL(`../assets/img/cards/theme4/${filename}`, import.meta.url).href);
 
+/** Ordnet jedem Theme die Bild-URLs zu, aus denen das Spiel die Paare bildet. */
 const cardImagesByTheme = {
   theme1: cardImagesTheme1,
   theme2: cardImagesTheme2,
@@ -91,15 +96,29 @@ const cardImagesByTheme = {
   theme4: cardImagesTheme4,
 };
 
+/**
+ * Prüft, ob der angeforderte Name zu einem verfügbaren Theme gehört.
+ *
+ * @param value - Name des Themes aus der URL.
+ * @returns `true`, wenn der Name ein Schlüssel von `cardImagesByTheme` ist.
+ */
 function isTheme(value: string): value is keyof typeof cardImagesByTheme {
   return Object.hasOwn(cardImagesByTheme, value);
 }
 
 const playcards = document.getElementById("playcards");
+/** Gemeinsame Dauer der Punkteanimation und der Endstandsanzeige in Millisekunden. */
 const winnerDelayMs = 2000;
 
 init();
 
+/**
+ * Mischt eine Kopie des Arrays mit dem Fisher-Yates-Algorithmus.
+ *
+ * @template T - Typ der Arrayelemente.
+ * @param items - Zu mischendes Array. Das Original bleibt unverändert.
+ * @returns Ein neues Array mit den Elementen in zufälliger Reihenfolge.
+ */
 function shuffleCards<T>(items: T[]): T[] {
   const shuffled = [...items];
 
@@ -111,6 +130,15 @@ function shuffleCards<T>(items: T[]): T[] {
   return shuffled;
 }
 
+/**
+ * Wählt zufällig ein Motiv pro Paar aus und mischt alle Karten.
+ *
+ * @param cardCount - Gesamtzahl der Karten auf dem Spielfeld.
+ * @param images - Bild-URLs der unterschiedlichen Motive des gewählten Themes.
+ * @returns Eine gemischte Liste, in der jede ausgewählte Bild-URL zweimal vorkommt.
+ * @throws {Error} Wenn die Kartenzahl keine positive gerade Ganzzahl ist
+ * oder zu wenige Motive verfügbar sind.
+ */
 function createCardPairs(cardCount: number, images: string[]): string[] {
   if (!Number.isInteger(cardCount) || cardCount < 2 || cardCount % 2 !== 0 || cardCount > images.length * 2) {
     throw new Error("Die Kartenanzahl muss gerade sein und es müssen genügend Motive vorhanden sein.");
@@ -119,8 +147,14 @@ function createCardPairs(cardCount: number, images: string[]): string[] {
   return shuffleCards([...selectedImages, ...selectedImages]);
 }
 
+/** Spielerfarbe, die zugleich als Schlüssel für den Punktestand dient. */
 type Player = "blue" | "orange";
 
+/**
+ * Öffnet den Ergebnisdialog mit dem Sieger oder einem Hinweis auf ein Unentschieden.
+ *
+ * @param scores - Anzahl der gefundenen Paare pro Spieler.
+ */
 function showWinner(scores: Record<Player, number>) {
   const winner = document.querySelector<HTMLDialogElement>("#winner")!;
   let result: Player | "draw" = "draw";
@@ -133,10 +167,17 @@ function showWinner(scores: Record<Player, number>) {
   winner.showModal();
 }
 
+/**
+ * Zeigt den Endstand und öffnet beim Schließen des Dialogs die Ergebnisanzeige.
+ * Nach der Punkteanimation schließt sich der Dialog automatisch.
+ *
+ * @param scores - Endgültige Punktzahlen beider Spieler.
+ */
 function showGameOver(scores: Record<Player, number>) {
   document.getElementById("final-blue")!.textContent = String(scores.blue);
   document.getElementById("final-orange")!.textContent = String(scores.orange);
   const gameOver = document.querySelector<HTMLDialogElement>("#game-over")!;
+  gameOver.style.setProperty("--score-duration", `${winnerDelayMs}ms`);
   gameOver.showModal();
 
   const timer = window.setTimeout(() => gameOver.close(), winnerDelayMs);
@@ -146,12 +187,26 @@ function showGameOver(scores: Record<Player, number>) {
   }, { once: true });
 }
 
+/**
+ * Aktualisiert die sichtbare Spielermarkierung und ihre Beschriftung für Screenreader.
+ *
+ * @param player - Farbe des Spielers, der am Zug ist.
+ */
 function showCurrentPlayer(player: Player) {
   document.body.classList.toggle("player-blue", player === "blue");
   document.body.classList.toggle("player-orange", player === "orange");
   document.querySelector(".player-marker")?.setAttribute("aria-label", player === "orange" ? "Orange player" : "Blue player");
 }
 
+/**
+ * Verarbeitet die Kartenauswahl auf dem Spielfeld. Wer ein Paar findet, erhält
+ * einen Punkt und bleibt am Zug. Bei unterschiedlichen Motiven sind weitere
+ * Klicks gesperrt, bis beide Karten wieder verdeckt sind und der Spieler wechselt.
+ * Das letzte gefundene Paar beendet die Partie.
+ *
+ * @param board - Spielfeld mit den anklickbaren Karten.
+ * @param startingPlayer - Farbe des Spielers, der die erste Karte aufdecken darf.
+ */
 function enablePairMatching(board: HTMLElement, startingPlayer: Player) {
   let currentPlayer = startingPlayer;
   const scores = { blue: 0, orange: 0 };
@@ -194,6 +249,12 @@ function enablePairMatching(board: HTMLElement, startingPlayer: Player) {
   });
 }
 
+/**
+ * Erstellt das Spielfeld anhand der URL-Parameter `theme`, `player` und `cards`
+ * und aktiviert die Spielsteuerung. Die Standardwerte sind `theme1` und `blue`.
+ * Alte Links mit 32 Karten werden auf 36 umgestellt. Fehlt eine gültige
+ * Kartenzahl, gilt die gespeicherte Auswahl oder ersatzweise 16.
+ */
 function init() {
   if (playcards) {
     const parameters = new URLSearchParams(window.location.search);

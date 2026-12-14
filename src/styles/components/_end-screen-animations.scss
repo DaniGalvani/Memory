@@ -1,0 +1,180 @@
+@use "../base/colors";
+
+@media (prefers-reduced-motion: no-preference) {
+  // Finish the exit within the existing score timeout.
+  $score-exit: score-exit 180ms ease-in calc(var(--score-duration) - 180ms) forwards;
+  $spring: cubic-bezier(0.2, 0.9, 0.3, 1.24);
+
+  .game-over[open] {
+    animation: end-fade 180ms ease-out;
+
+    h1 {
+      animation: var(--end-title) backwards, $score-exit;
+    }
+
+    #final-scores {
+      animation: end-rise 260ms ease-out 120ms backwards, $score-exit;
+    }
+
+    .game-over__scores {
+      animation: end-pop 320ms $spring 200ms backwards;
+    }
+  }
+
+  .winner[open] {
+    .winner__intro {
+      animation: end-rise 280ms ease-out backwards;
+    }
+
+    #winner-name {
+      display: block;
+      animation: var(--end-title) 100ms backwards;
+    }
+
+    .winner__figure {
+      animation: var(--end-figure) 240ms backwards;
+    }
+
+    &[data-result="draw"] {
+      --end-figure: balance 900ms ease-in-out;
+    }
+
+    .winner__start {
+      animation: end-rise 280ms ease-out 380ms backwards;
+    }
+  }
+
+  .theme1 {
+    --end-title: end-fade 460ms ease-out;
+    --end-figure: end-pop 480ms #{$spring};
+
+    .game-over[open] h1, .winner[open] #winner-name {
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0 -0.2em;
+        background-color: colors.$primary-color;
+        border-left: max(4px, 0.08em) solid currentColor;
+        transform-origin: right;
+        transform: scaleX(0);
+        animation: inherit;
+        animation-name: code-reveal;
+        animation-timing-function: ease-in-out;
+      }
+    }
+
+    .winner[open]::before {
+      animation: confetti-fall 950ms ease-out 140ms backwards;
+    }
+  }
+
+  .theme2 {
+    --end-title: arcade 360ms steps(8);
+    --end-figure: end-pop 420ms #{$spring};
+
+    .winner[open]:not([data-result="draw"]) .winner__figure {
+      position: relative;
+
+      &::before, &::after {
+        content: "";
+        position: absolute;
+        top: 24%;
+        left: -12%;
+        width: 15%;
+        aspect-ratio: 1;
+        background: colors.$white;
+        clip-path: polygon(
+          33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%,
+          67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%
+        );
+        animation: sparkle 520ms steps(7) 520ms both;
+      }
+
+      &::after {
+        top: 6%;
+        left: 96%;
+        background: #ffcd14;
+        animation-delay: 660ms;
+      }
+    }
+  }
+
+  .theme3 {
+    --end-title: end-rise 420ms #{$spring};
+    --end-figure: pawn-jump 680ms ease-in-out;
+
+    .winner[open]:not([data-result="draw"]) .winner__figure {
+      transform-origin: bottom;
+    }
+  }
+
+  .theme4 {
+    --end-title: deal-card 480ms ease-out;
+    --end-figure: deal-card 640ms ease-out;
+
+    .winner[open] {
+      animation: foods-background 260ms ease-out;
+    }
+  }
+}
+
+@keyframes end-fade {
+  from { opacity: 0; }
+}
+
+@keyframes end-rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@keyframes end-pop {
+  from { opacity: 0; transform: scale(0.68); }
+}
+
+@keyframes score-exit {
+  to { opacity: 0; transform: translateY(-12px); }
+}
+
+@keyframes balance {
+  0% { opacity: 0; transform: rotate(-12deg) scale(0.85); }
+  35% { opacity: 1; transform: rotate(7deg); }
+  62% { transform: rotate(-4deg); }
+  83% { transform: rotate(1.5deg); }
+}
+
+@keyframes code-reveal {
+  from { transform: scaleX(1); }
+}
+
+@keyframes confetti-fall {
+  from { opacity: 0; transform: translateY(-32%) scale(0.85); }
+}
+
+@keyframes arcade {
+  0% { opacity: 0; transform: scaleY(0.1); }
+  50% { opacity: 1; transform: scaleY(1.12); text-shadow: -0.05em 0 #36e6ff, 0.05em 0 #ffcd14; }
+  75% { transform: scaleY(0.95); }
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(0); }
+  45% { transform: scale(1) rotate(90deg); }
+}
+
+@keyframes pawn-jump {
+  0% { opacity: 0; transform: scale(0.6); }
+  36% { opacity: 1; transform: translateY(-14%); animation-timing-function: ease-in; }
+  60% { transform: scale(1.06, 0.9); }
+  80% { transform: translateY(-4%); }
+}
+
+@keyframes deal-card {
+  0% { opacity: 0; transform: translateY(-20%) rotate(-7deg) scale(0.84); }
+  55% { opacity: 1; transform: rotate(2deg); }
+  80% { transform: rotate(-1deg); }
+}
+
+@keyframes foods-background {
+  from { background-color: colors.$theme4-accent; }
+}

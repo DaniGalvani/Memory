@@ -136,10 +136,16 @@ body {
     margin-bottom: 45px;
   }
 
-  h3 {
+  fieldset {
+    min-inline-size: 0;
+    border: 0;
+  }
+
+  legend {
     @include mixin.center-flex(row, flex-start, center);
     gap: 10px;
     font-size: fonts.$font-size-sm;
+    font-weight: 700;
     margin-bottom: 16px;
   }
 

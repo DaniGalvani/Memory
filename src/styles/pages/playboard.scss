@@ -6,6 +6,7 @@
 @use "../themes/theme3" as theme3;
 @use "../themes/theme4" as theme4;
 @use "../components/chess-header" as chess-header;
+@use "../components/end-screen-animations";
 @use "../layout/responsive" as responsive;
 
 * {

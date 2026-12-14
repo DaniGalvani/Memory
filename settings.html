@@ -15,104 +15,113 @@
       </div>
       <div class="container-content">
         <form class="settings-options" id="game-settings" action="./playboard.html" method="get" autocomplete="off">
-          <h3>
-            <img src="./assets/icons/palette.svg" alt="Palette icon" />Game
-            themes
-          </h3>
-          <div class="game-themes">
-            <span class="theme-options-hv">
-              <input type="radio" name="theme" id="code-themes" value="theme1" required />
-              <label for="code-themes">Code vibes theme</label>
-              <img
-                class="theme-line"
-                src="./assets/icons/Line 5.svg"
-                alt="Code vibes icon"
-              />
-            </span>
-            <span class="theme-options-hv">
-              <input type="radio" name="theme" id="gaming-themes" value="theme2" />
-              <label for="gaming-themes">Gaming theme</label>
-              <img
-                class="theme-line"
-                src="./assets/icons/Line 5.svg"
-                alt="Gaming icon"
-              />
-            </span>
-            <span class="theme-options-hv">
-              <input type="radio" name="theme" id="project-themes" value="theme3" />
-              <label for="project-themes">DA Project theme</label>
-              <img
-                class="theme-line"
-                src="./assets/icons/Line 5.svg"
-                alt="DA Project icon"
-              />
-            </span>
-            <span class="theme-options-hv">
-              <input type="radio" name="theme" id="foods-themes" value="theme4" />
-              <label for="foods-themes">Foods theme</label>
-              <img
-                class="theme-line"
-                src="./assets/icons/Line 5.svg"
-                alt="Foods icon"
-              />
-            </span>
-          </div>
-          <h3>
-            <img src="./assets/icons/chess_pawn.svg" alt="Player icon" />Choose
-            player
-          </h3>
-          <div class="choose-player">
-            <span class="theme-options">
-              <input type="radio" name="player" id="player-blue" value="blue" required />
-              <label for="player-blue">Blue player</label>
-              <img
-                class="theme-line"
-                src="./assets/icons/Line 5.svg"
-                alt="Blue player icon"
-              />
-            </span>
-            <span class="theme-options">
-              <input type="radio" name="player" id="player-orange" value="orange" />
-              <label for="player-orange">Orange player</label>
-              <img
-                class="theme-line"
-                src="./assets/icons/Line 5.svg"
-                alt="Orange player icon"
-              />
-            </span>
-          </div>
-          <h3>
-            <img src="./assets/icons/style.svg" alt="Board icon" />Board size
-          </h3>
-          <div class="board-size">
-            <span class="theme-options">
-              <input type="radio" name="cards" id="small-board" value="16" required />
-              <label for="small-board">16 cards</label>
-              <img
-                class="theme-line"
-                src="./assets/icons/Line 5.svg"
-                alt="Small board icon"
-              />
-            </span>
-            <span class="theme-options">
-              <input type="radio" name="cards" id="medium-board" value="24" />
-              <label for="medium-board">24 cards</label>
-              <img
-                class="theme-line"
-                src="./assets/icons/Line 5.svg"
-                alt="Medium board icon"
-              />
-            </span>
-            <span class="theme-options">
-              <input type="radio" name="cards" id="large-board" value="36" />
-              <label for="large-board">36 cards</label>
-              <img
-                class="theme-line"
-                src="./assets/icons/Line 5.svg"
-                alt="Large board icon"
-              />
-            </span>
-          </div>
+          <fieldset>
+            <legend>
+              <img src="./assets/icons/palette.svg" alt="" />
+              Game themes
+            </legend>
+            <div class="game-themes">
+              <span class="theme-options-hv">
+                <input type="radio" name="theme" id="code-themes" value="theme1" required />
+                <label for="code-themes">Code vibes theme</label>
+                <img
+                  class="theme-line"
+                  src="./assets/icons/Line 5.svg"
+                  alt="Code vibes icon"
+                />
+              </span>
+              <span class="theme-options-hv">
+                <input type="radio" name="theme" id="gaming-themes" value="theme2" />
+                <label for="gaming-themes">Gaming theme</label>
+                <img
+                  class="theme-line"
+                  src="./assets/icons/Line 5.svg"
+                  alt="Gaming icon"
+                />
+              </span>
+              <span class="theme-options-hv">
+                <input type="radio" name="theme" id="project-themes" value="theme3" />
+                <label for="project-themes">DA Project theme</label>
+                <img
+                  class="theme-line"
+                  src="./assets/icons/Line 5.svg"
+                  alt="DA Project icon"
+                />
+              </span>
+              <span class="theme-options-hv">
+                <input type="radio" name="theme" id="foods-themes" value="theme4" />
+                <label for="foods-themes">Foods theme</label>
+                <img
+                  class="theme-line"
+                  src="./assets/icons/Line 5.svg"
+                  alt="Foods icon"
+                />
+              </span>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>
+              <img src="./assets/icons/chess_pawn.svg" alt="" />
+              Choose player
+            </legend>
+            <div class="choose-player">
+              <span class="theme-options">
+                <input type="radio" name="player" id="player-blue" value="blue" required />
+                <label for="player-blue">Blue player</label>
+                <img
+                  class="theme-line"
+                  src="./assets/icons/Line 5.svg"
+                  alt="Blue player icon"
+                />
+              </span>
+              <span class="theme-options">
+                <input type="radio" name="player" id="player-orange" value="orange" />
+                <label for="player-orange">Orange player</label>
+                <img
+                  class="theme-line"
+                  src="./assets/icons/Line 5.svg"
+                  alt="Orange player icon"
+                />
+              </span>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>
+              <img src="./assets/icons/style.svg" alt="" />
+              Board size
+            </legend>
+            <div class="board-size">
+              <span class="theme-options">
+                <input type="radio" name="cards" id="small-board" value="16" required />
+                <label for="small-board">16 cards</label>
+                <img
+                  class="theme-line"
+                  src="./assets/icons/Line 5.svg"
+                  alt="Small board icon"
+                />
+              </span>
+              <span class="theme-options">
+                <input type="radio" name="cards" id="medium-board" value="24" />
+                <label for="medium-board">24 cards</label>
+                <img
+                  class="theme-line"
+                  src="./assets/icons/Line 5.svg"
+                  alt="Medium board icon"
+                />
+              </span>
+              <span class="theme-options">
+                <input type="radio" name="cards" id="large-board" value="36" />
+                <label for="large-board">36 cards</label>
+                <img
+                  class="theme-line"
+                  src="./assets/icons/Line 5.svg"
+                  alt="Large board icon"
+                />
+              </span>
+            </div>
+          </fieldset>
         </form>
         <div class="settings-preview">
           <img

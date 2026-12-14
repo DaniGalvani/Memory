@@ -123,12 +123,29 @@ body {
 
 .theme1 .winner {
   border: 0;
-  background: colors.$primary-color url("../../../assets/img/Confetti.svg") center top / min(86vw, 121vh, 1234px) auto no-repeat;
+  background-color: colors.$primary-color;
   color: colors.$text-color;
 
-  @media (min-width: vars.$desktop-width) {
-    background-image: url("../../../assets/img/Confetti_big.svg");
-    background-size: min(100%, 310vh, 3252px) auto;
+  &:not([data-result="draw"])::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("../../../assets/img/Confetti.svg") center top / min(86vw, 121vh, 1234px) auto no-repeat;
+
+    @media (min-width: vars.$desktop-width) {
+      background-image: url("../../../assets/img/Confetti_big.svg");
+      background-size: min(100%, 310vh, 3252px) auto;
+    }
+
+    @media (max-height: 500px) {
+      background-size: min(86vw, 79vh) auto;
+
+      @media (min-width: vars.$desktop-width) {
+        background-size: min(100%, 200vh) auto;
+      }
+    }
   }
 
   h1 {
@@ -158,8 +175,6 @@ body {
   }
 
   &[data-result="draw"] {
-    background-image: none;
-
     h1 {
       font-size: clamp(48px, 8.89vw, 128px);
       line-height: 0.93;
@@ -171,14 +186,6 @@ body {
 
     #winner-name {
       text-shadow: -2px -1px 0 #c2f6ec, -3px 1px 6px rgba(colors.$theme1-exit-outline, 0.6);
-    }
-  }
-
-  @media (max-height: 500px) {
-    background-size: min(86vw, 79vh) auto;
-
-    @media (min-width: vars.$desktop-width) {
-      background-size: min(100%, 200vh) auto;
     }
   }
 
