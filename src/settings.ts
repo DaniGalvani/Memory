@@ -1,6 +1,6 @@
 /**
- * @file Steuert die Spielauswahl und ihre Vorschau. Das Formular übergibt die
- * Auswahl per URL an das Spielfeld und speichert die Kartenzahl zusätzlich in `localStorage`.
+ * @file Manages the game settings and their preview. The form passes the settings
+ * to the game board via the URL and saves the card count in `localStorage`.
  */
 import './styles/pages/settings.scss';
 
@@ -10,63 +10,72 @@ const boardSizeLabel = document.getElementById('board-size');
 const themeLabel = document.getElementById('game-theme');
 const playerLabel = document.getElementById('player');
 const settingsActions = document.getElementById('set-actions');
-/** Nach dem ersten Klick auf die Vorschau ersetzen gewählte Werte die Platzhalter. */
-let selectionVisible = false;
+let selectionVisible = restoreSettings();
 
-/**
- * Aktualisiert die Vorschau und aktiviert den Startbutton, sobald Theme,
- * Startspieler und Kartenzahl ausgewählt sind.
- */
-function updateSettings() {
-  startButton.disabled = !settingsForm.checkValidity();
-  const selectedTheme = settingsForm.querySelector<HTMLInputElement>('input[name="theme"]:checked');
-  const selectedSize = settingsForm.querySelector<HTMLInputElement>('input[name="cards"]:checked');
-  const selectedPlayer = settingsForm.querySelector<HTMLInputElement>('input[name="player"]:checked');
-
-  if (themeLabel) {
-    themeLabel.textContent = selectionVisible ? selectedTheme?.labels?.[0]?.textContent ?? 'Game theme' : 'Game theme';
+/** Restores matching options when returning from the board. */
+function restoreSettings() {
+  const parameters = new URLSearchParams(window.location.search);
+  for (const option of settingsForm.querySelectorAll<HTMLInputElement>('input[type="radio"]')) {
+    if (parameters.get(option.name) === option.value) option.checked = true;
   }
-
-  if (boardSizeLabel) {
-    boardSizeLabel.textContent = selectionVisible && selectedSize ? `Board-${selectedSize.value} Cards` : 'Board size';
-  }
-
-  if (playerLabel) {
-    const playerName = selectedPlayer?.value === 'orange' ? 'Orange Player' : 'Blue Player';
-    playerLabel.textContent = selectionVisible && selectedPlayer ? playerName : 'Player';
-  }
+  return settingsForm.checkValidity();
 }
 
 /**
- * Misst ein Element der Vorschau vor oder nach dem Textwechsel.
+ * Updates the preview and enables the start button once the user has selected
+ * a theme, a starting player, and a card count.
+ */
+function updateSettings() {
+  startButton.disabled = !settingsForm.checkValidity();
+  settingsActions?.classList.toggle('is-selected', selectionVisible);
+  const theme = getPreviewOption('theme');
+  const size = getPreviewOption('cards');
+  const player = getPreviewOption('player');
+
+  if (themeLabel) themeLabel.textContent = theme?.labels?.[0]?.textContent ?? 'Game theme';
+  if (boardSizeLabel) boardSizeLabel.textContent = size ? `Board-${size.value} Cards` : 'Board size';
+  if (playerLabel) {
+    const playerName = player?.value === 'orange' ? 'Orange Player' : 'Blue Player';
+    playerLabel.textContent = player ? playerName : 'Player';
+  }
+}
+
+/** Returns the checked option only when the preview is visible. */
+function getPreviewOption(name: 'theme' | 'cards' | 'player') {
+  if (!selectionVisible) return null;
+  return settingsForm.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
+}
+
+/**
+ * Measures a preview item before or after its text changes.
  *
- * @param item - Element der Einstellungsübersicht, dessen Größe animiert wird.
- * @returns Berechnete Breite und Höhe als CSS-Werte für die Animation.
+ * @param item - Settings summary item whose size is animated.
+ * @returns The computed width and height as CSS values for the animation.
  */
 function getSummaryItemSize(item: Element) {
   const { width, height } = getComputedStyle(item);
   return { width, height };
 }
 
+/** Animates the preview from its previous dimensions to the updated size. */
+function animateSummaryItem(item: Element, previousSize: ReturnType<typeof getSummaryItemSize>) {
+  item.animate([previousSize, getSummaryItemSize(item)], {
+    duration: 300,
+    easing: 'cubic-bezier(0.16, 0.9, 0.3, 1.25)',
+  });
+}
+
 settingsActions?.addEventListener('click', (event) => {
   if (selectionVisible || (event.target instanceof Element && event.target.closest('.btn-start'))) return;
 
-  const items = Array.from(settingsActions.querySelectorAll('.settings-summary > *'), item => ({
-    item,
-    previousSize: getSummaryItemSize(item),
-  }));
-
+  const items = settingsActions.querySelectorAll('.settings-summary > *');
+  const measurements = Array.from(items, item => ({ item, previousSize: getSummaryItemSize(item) }));
   selectionVisible = true;
-  settingsActions.classList.add('is-selected');
   updateSettings();
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  for (const { item, previousSize } of items) {
-    item.animate([previousSize, getSummaryItemSize(item)], {
-      duration: 300,
-      easing: 'cubic-bezier(0.16, 0.9, 0.3, 1.25)',
-    });
+  for (const { item, previousSize } of measurements) {
+    animateSummaryItem(item, previousSize);
   }
 });
 

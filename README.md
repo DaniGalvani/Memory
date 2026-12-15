@@ -28,7 +28,7 @@ Vite öffnet das Spiel im Browser. Falls sich kein Tab öffnet, rufe die im Term
    - **Unterschiedliche Motive** werden nach einer Sekunde wieder verdeckt. Dann ist die andere Farbe dran.
 4. Nach dem letzten Paar zeigt das Spiel den Endstand und anschließend die Gewinnerfarbe oder ein Unentschieden an.
 
-Über **Exit game** könnt ihr die Partie vorzeitig beenden. Im Bestätigungsdialog könnt ihr auch zum laufenden Spiel zurückkehren.
+Über **Exit game** könnt ihr die Partie vorzeitig beenden. Wenn ihr das bestätigt, kehrt ihr zu den Einstellungen zurück. Theme, Startfarbe und Spielfeldgröße bleiben ausgewählt. Mit **Back to game** spielt ihr die laufende Partie weiter.
 
 ## Entwicklung
 

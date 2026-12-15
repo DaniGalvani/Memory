@@ -1,6 +1,6 @@
 /**
- * @file Baut das Memory-Spielfeld auf und steuert die Spielzüge, die Punktevergabe
- * und die Ergebnisanzeige für zwei Spieler.
+ * @file Sets up the Memory board and manages turns, scoring, and results
+ * for two players.
  */
 import "./styles/pages/playboard.scss";
 
@@ -88,7 +88,7 @@ const cardImagesTheme4 = [
   "wrap.svg",
 ].map((filename) => new URL(`../assets/img/cards/theme4/${filename}`, import.meta.url).href);
 
-/** Ordnet jedem Theme die Bild-URLs zu, aus denen das Spiel die Paare bildet. */
+/** Maps each theme to the image URLs used to create card pairs. */
 const cardImagesByTheme = {
   theme1: cardImagesTheme1,
   theme2: cardImagesTheme2,
@@ -97,27 +97,27 @@ const cardImagesByTheme = {
 };
 
 /**
- * Prüft, ob der angeforderte Name zu einem verfügbaren Theme gehört.
+ * Checks whether the requested theme is available.
  *
- * @param value - Name des Themes aus der URL.
- * @returns `true`, wenn der Name ein Schlüssel von `cardImagesByTheme` ist.
+ * @param value - Theme name from the URL.
+ * @returns `true` if the name is a key in `cardImagesByTheme`.
  */
 function isTheme(value: string): value is keyof typeof cardImagesByTheme {
   return Object.hasOwn(cardImagesByTheme, value);
 }
 
 const playcards = document.getElementById("playcards");
-/** Gemeinsame Dauer der Punkteanimation und der Endstandsanzeige in Millisekunden. */
+/** Duration of both the score animation and the final score display, in milliseconds. */
 const winnerDelayMs = 2000;
 
-init();
+initializeGame();
 
 /**
- * Mischt eine Kopie des Arrays mit dem Fisher-Yates-Algorithmus.
+ * Shuffles a copy of the array using the Fisher-Yates algorithm.
  *
- * @template T - Typ der Arrayelemente.
- * @param items - Zu mischendes Array. Das Original bleibt unverändert.
- * @returns Ein neues Array mit den Elementen in zufälliger Reihenfolge.
+ * @template T - Type of the array elements.
+ * @param items - Array to shuffle. The original array remains unchanged.
+ * @returns A new array with the elements in random order.
  */
 function shuffleCards<T>(items: T[]): T[] {
   const shuffled = [...items];
@@ -131,13 +131,13 @@ function shuffleCards<T>(items: T[]): T[] {
 }
 
 /**
- * Wählt zufällig ein Motiv pro Paar aus und mischt alle Karten.
+ * Randomly selects one image per pair and shuffles all the cards.
  *
- * @param cardCount - Gesamtzahl der Karten auf dem Spielfeld.
- * @param images - Bild-URLs der unterschiedlichen Motive des gewählten Themes.
- * @returns Eine gemischte Liste, in der jede ausgewählte Bild-URL zweimal vorkommt.
- * @throws {Error} Wenn die Kartenzahl keine positive gerade Ganzzahl ist
- * oder zu wenige Motive verfügbar sind.
+ * @param cardCount - Total number of cards on the board.
+ * @param images - URLs of the distinct images in the selected theme.
+ * @returns A shuffled list in which each selected image URL appears twice.
+ * @throws {Error} If the card count is not a positive even integer
+ * or there are too few images to create all the pairs.
  */
 function createCardPairs(cardCount: number, images: string[]): string[] {
   if (!Number.isInteger(cardCount) || cardCount < 2 || cardCount % 2 !== 0 || cardCount > images.length * 2) {
@@ -147,13 +147,13 @@ function createCardPairs(cardCount: number, images: string[]): string[] {
   return shuffleCards([...selectedImages, ...selectedImages]);
 }
 
-/** Spielerfarbe, die zugleich als Schlüssel für den Punktestand dient. */
+/** Player color used as the key for the player's score. */
 type Player = "blue" | "orange";
 
 /**
- * Öffnet den Ergebnisdialog mit dem Sieger oder einem Hinweis auf ein Unentschieden.
+ * Opens the results dialog to announce the winner or a draw.
  *
- * @param scores - Anzahl der gefundenen Paare pro Spieler.
+ * @param scores - Number of pairs each player has found.
  */
 function showWinner(scores: Record<Player, number>) {
   const winner = document.querySelector<HTMLDialogElement>("#winner")!;
@@ -168,10 +168,10 @@ function showWinner(scores: Record<Player, number>) {
 }
 
 /**
- * Zeigt den Endstand und öffnet beim Schließen des Dialogs die Ergebnisanzeige.
- * Nach der Punkteanimation schließt sich der Dialog automatisch.
+ * Displays the final scores in a dialog that closes automatically when the
+ * score animation ends. Opens the results dialog when the score dialog closes.
  *
- * @param scores - Endgültige Punktzahlen beider Spieler.
+ * @param scores - Final scores for both players.
  */
 function showGameOver(scores: Record<Player, number>) {
   document.getElementById("final-blue")!.textContent = String(scores.blue);
@@ -188,9 +188,9 @@ function showGameOver(scores: Record<Player, number>) {
 }
 
 /**
- * Aktualisiert die sichtbare Spielermarkierung und ihre Beschriftung für Screenreader.
+ * Updates the current player indicator and its screen reader label.
  *
- * @param player - Farbe des Spielers, der am Zug ist.
+ * @param player - Color of the player whose turn it is.
  */
 function showCurrentPlayer(player: Player) {
   document.body.classList.toggle("player-blue", player === "blue");
@@ -198,103 +198,148 @@ function showCurrentPlayer(player: Player) {
   document.querySelector(".player-marker")?.setAttribute("aria-label", player === "orange" ? "Orange player" : "Blue player");
 }
 
+type GameState = {
+  board: HTMLElement;
+  currentPlayer: Player;
+  scores: Record<Player, number>;
+  firstCard: HTMLButtonElement | null;
+  waitingForFlipBack: boolean;
+};
+
 /**
- * Verarbeitet die Kartenauswahl auf dem Spielfeld. Wer ein Paar findet, erhält
- * einen Punkt und bleibt am Zug. Bei unterschiedlichen Motiven sind weitere
- * Klicks gesperrt, bis beide Karten wieder verdeckt sind und der Spieler wechselt.
- * Das letzte gefundene Paar beendet die Partie.
+ * Handles card selection on the board. A player who finds a pair earns a point
+ * and takes another turn. If the cards do not match, clicks are ignored until
+ * both cards turn face down again and the turn passes to the other player.
+ * The game ends when a player finds the last pair.
  *
- * @param board - Spielfeld mit den anklickbaren Karten.
- * @param startingPlayer - Farbe des Spielers, der die erste Karte aufdecken darf.
+ * @param board - Game board containing the clickable cards.
+ * @param startingPlayer - Color of the player who turns over the first card.
  */
 function enablePairMatching(board: HTMLElement, startingPlayer: Player) {
-  let currentPlayer = startingPlayer;
-  const scores = { blue: 0, orange: 0 };
-  let firstCard: HTMLButtonElement | null = null;
-  let waitingForFlipBack = false;
+  const game: GameState = {
+    board,
+    currentPlayer: startingPlayer,
+    scores: { blue: 0, orange: 0 },
+    firstCard: null,
+    waitingForFlipBack: false,
+  };
 
-  showCurrentPlayer(currentPlayer);
-  board.addEventListener("click", (event) => {
-    if (waitingForFlipBack || !(event.target instanceof Element)) return;
-    const card = event.target.closest<HTMLButtonElement>(".card");
-    if (!card || card.disabled || card === firstCard) return;
+  showCurrentPlayer(startingPlayer);
+  board.addEventListener("click", (event) => handleCardClick(game, event.target));
+}
 
-    card.classList.add("flipped");
-    if (!firstCard) {
-      firstCard = card;
-      return;
-    }
+/** Reveals a playable card and checks the pair after the second selection. */
+function handleCardClick(game: GameState, target: EventTarget | null) {
+  if (game.waitingForFlipBack || !(target instanceof Element)) return;
+  const card = target.closest<HTMLButtonElement>(".card");
+  if (!card || card.disabled || card === game.firstCard) return;
 
-    const previousCard = firstCard;
-    firstCard = null;
-    if (previousCard.querySelector("img")!.src === card.querySelector("img")!.src) {
-      previousCard.disabled = true;
-      card.disabled = true;
-      scores[currentPlayer] += 1;
-      document.querySelector(`.points-${currentPlayer}`)!.textContent = String(scores[currentPlayer]);
-      if (!board.querySelector(".card:enabled")) {
-        window.setTimeout(() => showGameOver(scores), 500);
-      }
-      return;
-    }
+  card.classList.add("flipped");
+  if (!game.firstCard) {
+    game.firstCard = card;
+    return;
+  }
+  resolvePair(game, game.firstCard, card);
+  game.firstCard = null;
+}
 
-    waitingForFlipBack = true;
-    window.setTimeout(() => {
-      previousCard.classList.remove("flipped");
-      card.classList.remove("flipped");
-      currentPlayer = currentPlayer === "blue" ? "orange" : "blue";
-      showCurrentPlayer(currentPlayer);
-      waitingForFlipBack = false;
-    }, 1000);
-  });
+/** Keeps a matching pair face up or schedules the next player's turn. */
+function resolvePair(game: GameState, first: HTMLButtonElement, second: HTMLButtonElement) {
+  if (first.querySelector("img")!.src !== second.querySelector("img")!.src) {
+    flipBackCards(game, first, second);
+    return;
+  }
+
+  first.disabled = true;
+  second.disabled = true;
+  awardPoint(game);
+}
+
+/** Updates the score and ends the game once all pairs have been found. */
+function awardPoint({ currentPlayer, scores, board }: GameState) {
+  scores[currentPlayer] += 1;
+  document.querySelector(`.points-${currentPlayer}`)!.textContent = String(scores[currentPlayer]);
+  if (!board.querySelector(".card:enabled")) {
+    window.setTimeout(() => showGameOver(scores), 500);
+  }
+}
+
+/** Blocks further clicks until both cards are face down and the turn changes. */
+function flipBackCards(game: GameState, first: HTMLButtonElement, second: HTMLButtonElement) {
+  game.waitingForFlipBack = true;
+  window.setTimeout(() => {
+    first.classList.remove("flipped");
+    second.classList.remove("flipped");
+    game.currentPlayer = game.currentPlayer === "blue" ? "orange" : "blue";
+    showCurrentPlayer(game.currentPlayer);
+    game.waitingForFlipBack = false;
+  }, 1000);
 }
 
 /**
- * Erstellt das Spielfeld anhand der URL-Parameter `theme`, `player` und `cards`
- * und aktiviert die Spielsteuerung. Die Standardwerte sind `theme1` und `blue`.
- * Alte Links mit 32 Karten werden auf 36 umgestellt. Fehlt eine gültige
- * Kartenzahl, gilt die gespeicherte Auswahl oder ersatzweise 16.
+ * Sets up the board using the `theme`, `player`, and `cards` URL parameters
+ * and enables gameplay. The theme defaults to `theme1` and the player to `blue`.
+ * Updates legacy links from 32 to 36 cards. If the card count is missing or
+ * invalid, uses the saved count or falls back to 16.
  */
-function init() {
-  if (playcards) {
-    const parameters = new URLSearchParams(window.location.search);
-    const requestedTheme = parameters.get("theme") ?? "theme1";
-    const theme = isTheme(requestedTheme) ? requestedTheme : "theme1";
-    const player = parameters.get("player") === "orange" ? "orange" : "blue";
-    document.body.classList.add(theme);
+function initializeGame() {
+  if (!playcards) return;
+  const parameters = new URLSearchParams(window.location.search);
+  const requestedTheme = parameters.get("theme") ?? "theme1";
+  const theme = isTheme(requestedTheme) ? requestedTheme : "theme1";
+  const player = parameters.get("player") === "orange" ? "orange" : "blue";
+  const cardCount = getCardCount(parameters);
 
-    const dialog = document.querySelector<HTMLDialogElement>("#quit-dialog")!;
-    if (theme === "theme2" || theme === "theme4") {
-      dialog.querySelector(".quit-dialog__back")!.textContent = "No, back to game";
-    }
-    if (theme === "theme2") {
-      dialog.querySelector(".quit-dialog__exit")!.textContent = "Yes, quit game";
-    }
-    if (theme !== "theme1") {
-      document.querySelector(".winner__start")!.textContent = "Home";
-    }
-    document.querySelector(".game-exit")?.addEventListener("click", () => dialog.showModal());
+  document.body.classList.add(theme);
+  setupDialogs(theme, player, cardCount);
+  const cards = createCardPairs(cardCount, cardImagesByTheme[theme]);
+  playcards.dataset.cardCount = String(cards.length);
+  playcards.innerHTML = cards.map(renderCard).join("");
+  enablePairMatching(playcards, player);
+}
 
-    if (parameters.get("cards") === "32") {
-      parameters.set("cards", "36");
-      window.history.replaceState(null, "", `${window.location.pathname}?${parameters}${window.location.hash}`);
-    }
-    const requestedCount = Number(parameters.get("cards"));
-    const savedCardCount = Number(localStorage.getItem("cardCount"));
-    const fallbackCount = [16, 24, 36].includes(savedCardCount) ? savedCardCount : 16;
-    const cardCount = [16, 24, 36].includes(requestedCount) ? requestedCount : fallbackCount;
-    const cards = createCardPairs(cardCount, cardImagesByTheme[theme]);
+/** Applies theme-specific labels and returns the initial settings on exit. */
+function setupDialogs(theme: keyof typeof cardImagesByTheme, startingPlayer: Player, cardCount: number) {
+  const dialog = document.querySelector<HTMLDialogElement>("#quit-dialog")!;
+  dialog.querySelector("form")!.addEventListener("formdata", ({ formData }) => {
+    formData.set("theme", theme);
+    formData.set("player", startingPlayer);
+    formData.set("cards", String(cardCount));
+  });
 
-    playcards.dataset.cardCount = String(cardCount);
-    playcards.innerHTML = cards.map((image, index) => `
-      <button class="card" type="button" aria-label="Karte ${index + 1} umdrehen">
-        <div class="card__inner">
-          <div class="card__face card__cover"></div>
-          <div class="card__face card__face--back"><img class="card__image" src="${image}" alt="" draggable="false"></div>
-        </div>
-      </button>
-    `).join("");
-
-    enablePairMatching(playcards, player);
+  if (theme === "theme2" || theme === "theme4") {
+    dialog.querySelector(".quit-dialog__back")!.textContent = "No, back to game";
   }
+  if (theme === "theme2") {
+    dialog.querySelector(".quit-dialog__exit")!.textContent = "Yes, quit game";
+  }
+  if (theme !== "theme1") {
+    document.querySelector(".winner__start")!.textContent = "Home";
+  }
+  document.querySelector(".game-exit")?.addEventListener("click", () => dialog.showModal());
+}
+
+/** Resolves the board size from the URL, saved settings, or default. */
+function getCardCount(parameters: URLSearchParams) {
+  if (parameters.get("cards") === "32") {
+    parameters.set("cards", "36");
+    window.history.replaceState(null, "", `${window.location.pathname}?${parameters}${window.location.hash}`);
+  }
+  const validCounts = [16, 24, 36];
+  const requestedCount = Number(parameters.get("cards"));
+  const savedCardCount = Number(localStorage.getItem("cardCount"));
+  const fallbackCount = validCounts.includes(savedCardCount) ? savedCardCount : 16;
+  return validCounts.includes(requestedCount) ? requestedCount : fallbackCount;
+}
+
+/** Builds the markup for a single face-down card. */
+function renderCard(image: string, index: number) {
+  return `
+    <button class="card" type="button" aria-label="Karte ${index + 1} umdrehen">
+      <div class="card__inner">
+        <div class="card__face card__cover"></div>
+        <div class="card__face card__face--back"><img class="card__image" src="${image}" alt="" draggable="false"></div>
+      </div>
+    </button>
+  `;
 }
