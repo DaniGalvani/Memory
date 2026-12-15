@@ -3,12 +3,10 @@
  * to the game board via the URL and saves the card count in `localStorage`.
  */
 import './styles/pages/settings.scss';
+import { renderSettingsSummary } from './templates/settings';
 
 const settingsForm = document.querySelector<HTMLFormElement>('#game-settings')!;
 const startButton = document.querySelector<HTMLButtonElement>('.btn-start')!;
-const boardSizeLabel = document.getElementById('board-size');
-const themeLabel = document.getElementById('game-theme');
-const playerLabel = document.getElementById('player');
 const settingsActions = document.getElementById('set-actions');
 let selectionVisible = restoreSettings();
 
@@ -32,12 +30,7 @@ function updateSettings() {
   const size = getPreviewOption('cards');
   const player = getPreviewOption('player');
 
-  if (themeLabel) themeLabel.textContent = theme?.labels?.[0]?.textContent ?? 'Game theme';
-  if (boardSizeLabel) boardSizeLabel.textContent = size ? `Board-${size.value} Cards` : 'Board size';
-  if (playerLabel) {
-    const playerName = player?.value === 'orange' ? 'Orange Player' : 'Blue Player';
-    playerLabel.textContent = player ? playerName : 'Player';
-  }
+  renderSettingsSummary(theme, size, player);
 }
 
 /** Returns the checked option only when the preview is visible. */

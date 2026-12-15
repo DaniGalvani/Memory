@@ -3,6 +3,15 @@
  * for two players.
  */
 import "./styles/pages/playboard.scss";
+import type { Player, Scores } from "./types";
+import {
+  renderCard,
+  renderDialogLabels,
+  renderFinalScores,
+  renderScore,
+  renderWinner,
+  showCurrentPlayer,
+} from "./templates/playboard";
 
 const cardImagesTheme1 = [
   "angular-card.svg",
@@ -147,23 +156,18 @@ function createCardPairs(cardCount: number, images: string[]): string[] {
   return shuffleCards([...selectedImages, ...selectedImages]);
 }
 
-/** Player color used as the key for the player's score. */
-type Player = "blue" | "orange";
-
 /**
  * Opens the results dialog to announce the winner or a draw.
  *
  * @param scores - Number of pairs each player has found.
  */
-function showWinner(scores: Record<Player, number>) {
+function showWinner(scores: Scores) {
   const winner = document.querySelector<HTMLDialogElement>("#winner")!;
   let result: Player | "draw" = "draw";
   if (scores.blue !== scores.orange) {
     result = scores.blue > scores.orange ? "blue" : "orange";
   }
-  winner.dataset.result = result;
-  winner.querySelector(".winner__intro")!.textContent = result === "draw" ? "It’s a" : "The winner is";
-  document.getElementById("winner-name")!.textContent = result === "draw" ? "Draw" : `${result} player`;
+  renderWinner(winner, result);
   winner.showModal();
 }
 
@@ -173,9 +177,8 @@ function showWinner(scores: Record<Player, number>) {
  *
  * @param scores - Final scores for both players.
  */
-function showGameOver(scores: Record<Player, number>) {
-  document.getElementById("final-blue")!.textContent = String(scores.blue);
-  document.getElementById("final-orange")!.textContent = String(scores.orange);
+function showGameOver(scores: Scores) {
+  renderFinalScores(scores);
   const gameOver = document.querySelector<HTMLDialogElement>("#game-over")!;
   gameOver.style.setProperty("--score-duration", `${winnerDelayMs}ms`);
   gameOver.showModal();
@@ -187,21 +190,10 @@ function showGameOver(scores: Record<Player, number>) {
   }, { once: true });
 }
 
-/**
- * Updates the current player indicator and its screen reader label.
- *
- * @param player - Color of the player whose turn it is.
- */
-function showCurrentPlayer(player: Player) {
-  document.body.classList.toggle("player-blue", player === "blue");
-  document.body.classList.toggle("player-orange", player === "orange");
-  document.querySelector(".player-marker")?.setAttribute("aria-label", player === "orange" ? "Orange player" : "Blue player");
-}
-
 type GameState = {
   board: HTMLElement;
   currentPlayer: Player;
-  scores: Record<Player, number>;
+  scores: Scores;
   firstCard: HTMLButtonElement | null;
   waitingForFlipBack: boolean;
 };
@@ -258,7 +250,7 @@ function resolvePair(game: GameState, first: HTMLButtonElement, second: HTMLButt
 /** Updates the score and ends the game once all pairs have been found. */
 function awardPoint({ currentPlayer, scores, board }: GameState) {
   scores[currentPlayer] += 1;
-  document.querySelector(`.points-${currentPlayer}`)!.textContent = String(scores[currentPlayer]);
+  renderScore(currentPlayer, scores[currentPlayer]);
   if (!board.querySelector(".card:enabled")) {
     window.setTimeout(() => showGameOver(scores), 500);
   }
@@ -307,15 +299,7 @@ function setupDialogs(theme: keyof typeof cardImagesByTheme, startingPlayer: Pla
     formData.set("cards", String(cardCount));
   });
 
-  if (theme === "theme2" || theme === "theme4") {
-    dialog.querySelector(".quit-dialog__back")!.textContent = "No, back to game";
-  }
-  if (theme === "theme2") {
-    dialog.querySelector(".quit-dialog__exit")!.textContent = "Yes, quit game";
-  }
-  if (theme !== "theme1") {
-    document.querySelector(".winner__start")!.textContent = "Home";
-  }
+  renderDialogLabels(dialog, theme);
   document.querySelector(".game-exit")?.addEventListener("click", () => dialog.showModal());
 }
 
@@ -330,16 +314,4 @@ function getCardCount(parameters: URLSearchParams) {
   const savedCardCount = Number(localStorage.getItem("cardCount"));
   const fallbackCount = validCounts.includes(savedCardCount) ? savedCardCount : 16;
   return validCounts.includes(requestedCount) ? requestedCount : fallbackCount;
-}
-
-/** Builds the markup for a single face-down card. */
-function renderCard(image: string, index: number) {
-  return `
-    <button class="card" type="button" aria-label="Karte ${index + 1} umdrehen">
-      <div class="card__inner">
-        <div class="card__face card__cover"></div>
-        <div class="card__face card__face--back"><img class="card__image" src="${image}" alt="" draggable="false"></div>
-      </div>
-    </button>
-  `;
 }

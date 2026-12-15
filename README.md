@@ -39,6 +39,7 @@ Das Spiel besteht aus drei HTML-Seiten mit TypeScript und SCSS. Vite startet den
 | [index.html](index.html) | Startseite mit dem Link zu den Einstellungen |
 | [src/settings.ts](src/settings.ts) | Auswahl prüfen und Vorschau aktualisieren |
 | [src/playboard.ts](src/playboard.ts) | Karten mischen, Paare prüfen, Punkte zählen und das Ergebnis anzeigen |
+| [src/templates/](src/templates/) | Karten-HTML, Spielanzeigen und Vorschau der Einstellungen |
 | [src/styles/](src/styles/) | Responsive Layouts, Animationen und Styles für die vier Themes |
 | [assets/img/cards/](assets/img/cards/) | Kartenmotive nach Theme |
 
