@@ -66,7 +66,6 @@ body {
     background-color: colors.$settings-panel;
     padding-inline: $padding;
     transition: padding-inline 0.3s ease-in-out;
-    cursor: pointer;
 
     @media (width > 52rem) {
       box-sizing: content-box;
@@ -89,23 +88,12 @@ body {
       .settings-summary {
         @include mixin.center-flex(row, flex-start, center);
         gap: 16px;
-        padding: 0;
-        border: 0;
-        background: colors.$transparent;
-        color: inherit;
-        font: inherit;
         white-space: nowrap;
-        cursor: pointer;
 
         > span {
           flex-shrink: 0;
           justify-content: flex-start;
           overflow: clip;
-        }
-
-        &:focus-visible {
-          outline: 2px solid currentColor;
-          outline-offset: 4px;
         }
       }
 
@@ -113,6 +101,11 @@ body {
         flex-shrink: 0;
         width: 27px;
         height: 56px;
+
+        @media (prefers-reduced-motion: no-preference) {
+          transition: width 0.3s, height 0.3s;
+          transition-timing-function: cubic-bezier(0.16, 0.9, 0.3, 1.25);
+        }
       }
 
       .btn-start {

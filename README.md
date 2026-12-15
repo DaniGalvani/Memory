@@ -1,14 +1,14 @@
 # Memory
 
-Ein Memory-Spiel für zwei Personen am selben Gerät. Blau und Orange suchen im Browser nach Kartenpaaren. Wer die meisten Paare findet, gewinnt.
+Memory is a browser game for two players sharing one device. Play as Blue or Orange and take turns flipping cards to find matching pairs. The player with the most pairs wins.
 
 | Code vibes | Gaming | DA Project | Foods |
 | :---: | :---: | :---: | :---: |
-| ![Türkise Karte mit Git-Logo](assets/img/Theme%20Visual.png) | ![Pinke Karte mit bunten Würfeln](assets/img/gaming.png) | ![Blaue Karte mit einer Welle](assets/img/DA%20projects.png) | ![Orange Karte mit einem Wrap](assets/img/foods.png) |
+| ![Turquoise card with the Git logo](assets/img/Theme%20Visual.png) | ![Pink card with colorful dice](assets/img/gaming.png) | ![Blue card with a wave](assets/img/DA%20projects.png) | ![Orange card with a wrap](assets/img/foods.png) |
 
-## Lokal starten
+## Run locally
 
-Du brauchst Git, Node.js (20.x ab 20.19.0 oder ab 22.12.0) und npm.
+You'll need Git, npm, and Node.js (20.19.0 or later in the 20.x series, or 22.12.0 or later).
 
 ```bash
 git clone https://github.com/DaniGalvani/Memory.git
@@ -17,39 +17,39 @@ npm ci
 npm run dev
 ```
 
-Vite öffnet das Spiel im Browser. Falls sich kein Tab öffnet, rufe die im Terminal angezeigte Adresse auf.
+Vite opens the game in your browser. If a tab doesn't open automatically, open the URL shown in your terminal.
 
-## So spielt ihr
+## How to play
 
-1. Klickt auf **Play** und wählt ein Theme, die Startfarbe und die Spielfeldgröße. Zur Auswahl stehen **16, 24 oder 36 Karten** (8, 12 oder 18 Paare).
-2. Sobald ihr alle drei Einstellungen gewählt habt, wird **Start** aktiv. Mit einem Klick darauf beginnt die Partie.
-3. Wer am Zug ist, deckt zwei Karten auf.
-   - **Gleiche Motive** bleiben offen. Wer das Paar gefunden hat, bekommt einen Punkt und bleibt am Zug.
-   - **Unterschiedliche Motive** werden nach einer Sekunde wieder verdeckt. Dann ist die andere Farbe dran.
-4. Nach dem letzten Paar zeigt das Spiel den Endstand und anschließend die Gewinnerfarbe oder ein Unentschieden an.
+1. Select **Play**. Choose a theme, decide whether **Blue** or **Orange** goes first, and pick a board size of **16, 24, or 36 cards** (8, 12, or 18 pairs).
+2. Once you've made all three choices, select **Start** to begin the game.
+3. On your turn, flip two cards.
+   - If the cards **match**, they stay face up. You earn one point and take another turn.
+   - If the cards **don't match**, they flip back after one second. The other player takes the next turn.
+4. After the last pair is found, the game shows the final scores, then announces the winner or a draw.
 
-Über **Exit game** könnt ihr die Partie vorzeitig beenden. Wenn ihr das bestätigt, kehrt ihr zu den Einstellungen zurück. Theme, Startfarbe und Spielfeldgröße bleiben ausgewählt. Mit **Back to game** spielt ihr die laufende Partie weiter.
+To end a game early, select **Exit game** and confirm. You'll return to the settings page with the same theme, starting player, and board size selected. To keep playing, select **Back to game** in the confirmation dialog.
 
-## Entwicklung
+## Development
 
-Das Spiel besteht aus drei HTML-Seiten mit TypeScript und SCSS. Vite startet den Entwicklungsserver und erstellt den Produktionsbuild.
+The game uses three HTML pages, TypeScript, and SCSS. Vite runs the development server and builds the game for production.
 
-| Datei oder Ordner | Aufgabe |
+| File or directory | Purpose |
 | --- | --- |
-| [index.html](index.html) | Startseite mit dem Link zu den Einstellungen |
-| [src/settings.ts](src/settings.ts) | Auswahl prüfen und Vorschau aktualisieren |
-| [src/playboard.ts](src/playboard.ts) | Karten mischen, Paare prüfen, Punkte zählen und das Ergebnis anzeigen |
-| [src/templates/](src/templates/) | Karten-HTML, Spielanzeigen und Vorschau der Einstellungen |
-| [src/styles/](src/styles/) | Responsive Layouts, Animationen und Styles für die vier Themes |
-| [assets/img/cards/](assets/img/cards/) | Kartenmotive nach Theme |
+| [index.html](index.html) | Displays the start screen and links to the settings page |
+| [src/settings.ts](src/settings.ts) | Validates the selected options and updates the preview |
+| [src/playboard.ts](src/playboard.ts) | Shuffles the cards, checks for matches, tracks scores, and displays the result |
+| [src/templates/](src/templates/) | Renders the cards, game status, and settings preview |
+| [src/styles/](src/styles/) | Contains responsive layouts, animations, and styles for all four themes |
+| [assets/img/cards/](assets/img/cards/) | Stores card images by theme |
 
-Die Einstellungen werden als URL-Parameter an das Spielfeld übergeben. Mit `/playboard.html?theme=theme4&player=orange&cards=24` startet ihr direkt eine Runde mit dem Foods-Theme, Orange am Zug und 24 Karten. Bei jedem Aufruf werden die Karten neu gemischt.
+The settings page passes your choices to the game board as URL query parameters. For example, open `/playboard.html?theme=theme4&player=orange&cards=24` on the running server to start a 24-card game with the Foods theme and Orange going first. The game shuffles the cards each time the page loads.
 
-### Produktionsbuild prüfen
+### Preview the production build
 
 ```bash
 npm run build
 npm run preview
 ```
 
-`npm run build` prüft die TypeScript-Typen und erstellt die drei Seiten samt Assets in `dist/`. Mit `npm run preview` könnt ihr diesen Build lokal im Browser testen.
+`npm run build` checks the TypeScript types and builds all three pages and their assets in `dist/`. Run `npm run preview` to test that build locally in your browser.
