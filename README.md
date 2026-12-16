@@ -38,12 +38,20 @@ The game uses three HTML pages, TypeScript, and SCSS. Vite runs the development 
 | --- | --- |
 | [index.html](index.html) | Displays the start screen and links to the settings page |
 | [src/settings.ts](src/settings.ts) | Validates the selected options and updates the preview |
-| [src/playboard.ts](src/playboard.ts) | Shuffles the cards, checks for matches, tracks scores, and displays the result |
+| [src/playboard.ts](src/playboard.ts) | Connects card clicks to the game and updates the board |
+| [src/game.ts](src/game.ts) | Creates the deck and handles turns, matches, scores, and the winner |
+| [src/cardImages.ts](src/cardImages.ts) | Lists the card images for each theme |
+| [src/gameSettings.ts](src/gameSettings.ts) | Reads the board settings from the URL and the saved board size |
+| [src/dialogs.ts](src/dialogs.ts) | Handles the exit confirmation, final scores, and winner dialogs |
 | [src/templates/](src/templates/) | Renders the cards, game status, and settings preview |
 | [src/styles/](src/styles/) | Contains responsive layouts, animations, and styles for all four themes |
 | [assets/img/cards/](assets/img/cards/) | Stores card images by theme |
 
 The settings page passes your choices to the game board as URL query parameters. For example, open `/playboard.html?theme=theme4&player=orange&cards=24` on the running server to start a 24-card game with the Foods theme and Orange going first. The game shuffles the cards each time the page loads.
+
+### Run the tests
+
+Run `npm test` to check deck creation, turns, scoring, and settings without a browser.
 
 ### Preview the production build
 
