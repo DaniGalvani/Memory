@@ -62,27 +62,26 @@ function enablePairMatching(board: HTMLElement, cards: string[], startingPlayer:
   function handleCardClick(card: HTMLButtonElement, index: number) {
     const result = game.flipCard(index);
     if (!result) return;
-
     card.classList.add("flipped");
     if (result.type === "first") return;
 
     const first = buttons[result.first]!;
-    if (result.type === "mismatch") {
-      window.setTimeout(() => {
-        first.classList.remove("flipped");
-        card.classList.remove("flipped");
-        showCurrentPlayer(game.finishFlipBack());
-      }, flipBackDelayMs);
-      return;
-    }
+    if (result.type === "mismatch") return scheduleFlipBack(first, card);
 
     first.disabled = true;
     card.disabled = true;
     renderScore(result.player, result.scores[result.player]);
-    if (result.complete) {
-      window.setTimeout(() => showGameOver(result.scores), gameOverDelayMs);
-    }
+    if (result.complete) window.setTimeout(() => showGameOver(result.scores), gameOverDelayMs);
+  }
+
+  /** Hides both cards after a mismatch and passes the turn to the next player. */
+  function scheduleFlipBack(first: HTMLButtonElement, second: HTMLButtonElement) {
+    window.setTimeout(() => {
+      first.classList.remove("flipped");
+      second.classList.remove("flipped");
+      showCurrentPlayer(game.finishFlipBack());
+    }, flipBackDelayMs);
   }
 }
 
-initializeGame();
+document.addEventListener("DOMContentLoaded", initializeGame);

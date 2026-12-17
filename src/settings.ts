@@ -9,6 +9,15 @@ const settingsForm = document.querySelector<HTMLFormElement>('#game-settings')!;
 const startButton = document.querySelector<HTMLButtonElement>('.btn-start')!;
 const settingsActions = document.getElementById('set-actions')!;
 
+/** Restores the selection, updates the preview, and connects the form events. */
+function initializeSettings() {
+  restoreSettings();
+  updateSettings();
+
+  settingsForm.addEventListener('change', updateSettings);
+  settingsForm.addEventListener('submit', saveCardCount);
+}
+
 /** Restores matching options when returning from the board. */
 function restoreSettings() {
   const parameters = new URLSearchParams(window.location.search);
@@ -36,12 +45,10 @@ function getPreviewOption(name: 'theme' | 'cards' | 'player') {
   return settingsForm.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
 }
 
-settingsForm.addEventListener('change', updateSettings);
-
-settingsForm.addEventListener('submit', () => {
+/** Saves the selected card count when the game starts. */
+function saveCardCount() {
   const cardCount = new FormData(settingsForm).get('cards');
   if (typeof cardCount === 'string') localStorage.setItem('cardCount', cardCount);
-});
+}
 
-restoreSettings();
-updateSettings();
+document.addEventListener('DOMContentLoaded', initializeSettings);
