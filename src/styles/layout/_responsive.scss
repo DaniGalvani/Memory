@@ -105,6 +105,7 @@ $phone: 40rem;
       .theme-line { width: 24px; }
 
       .settings-preview {
+        container-type: inline-size;
         align-items: center;
       }
 
@@ -115,37 +116,54 @@ $phone: 40rem;
     }
 
     .container-content .settings-actions {
-      box-sizing: border-box;
-      min-width: 0;
-      max-width: 100%;
-      min-height: 0;
+      $expanded-width: 420px;
+
+      align-self: flex-start;
+      margin-inline-start: max(0px, 50% - math.div($expanded-width, 2));
+      width: min(100%, $expanded-width);
       height: auto;
       padding: 12px 16px;
-      transition: padding-block-end 0.3s ease-in-out;
+      transition: width var(--settings-expand), padding-block-end 0.3s ease-in-out;
+
+      &:not(.is-selected) {
+        width: min(100%, 296px);
+      }
 
       &:has(.btn-start:enabled:is(:hover, :focus-visible)) {
-        padding-inline-end: 16px;
         padding-block-end: 12px + vars.$start-height * (vars.$start-scale - 1);
       }
 
       .settings-items {
-        max-width: 100%;
         flex-direction: column;
         gap: 8px;
 
         .btn-start { transform-origin: center top; }
 
         .settings-summary {
-          max-width: 100%;
+          width: 100%;
+          grid-template-columns: 2fr auto 1fr auto 1.65fr;
           min-height: 44px;
           gap: 6px;
-          white-space: normal;
 
           > span {
-            flex-shrink: 1;
             font-size: 16px;
             line-height: 1.25;
+          }
+        }
+      }
+
+      &.is-selected .settings-summary {
+        grid-template-columns: 1.25fr auto 1fr auto 1.1fr;
+
+        // Use the stable preview width so labels never rewrap mid-animation.
+        @container (width < 419px) {
+          > span {
+            width: 100%;
+            max-width: 78px;
+            justify-self: center;
+            justify-content: center;
             text-align: center;
+            white-space: normal;
           }
         }
       }
@@ -172,6 +190,11 @@ $phone: 40rem;
       }
 
       .board-size { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .settings-actions {
+        padding-inline: 8px;
+
+        &:not(.is-selected) { width: min(100%, 280px); }
+      }
       .theme-line { display: none; }
       .theme-visual { width: min(55vw, 220px); margin-bottom: 16px; }
     }

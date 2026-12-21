@@ -26,17 +26,20 @@ function restoreSettings() {
   }
 }
 
-/**
- * Updates the preview and enables the start button once the user has selected
- * a theme, a starting player, and a card count.
- */
+/** Keep the compact placeholders until all three groups have a selection. */
 function updateSettings() {
-  startButton.disabled = !settingsForm.checkValidity();
+  const ready = settingsForm.checkValidity();
+  startButton.disabled = !ready;
+  settingsActions.classList.toggle('is-selected', ready);
+  if (!ready) {
+    renderSettingsSummary(null, null, null);
+    return;
+  }
+
   const theme = getPreviewOption('theme');
   const size = getPreviewOption('cards');
   const player = getPreviewOption('player');
 
-  settingsActions.classList.toggle('is-selected', Boolean(theme || size || player));
   renderSettingsSummary(theme, size, player);
 }
 

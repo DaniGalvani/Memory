@@ -5,6 +5,7 @@
 @use "/src/styles/base/variables" as vars;
 @use "../layout/responsive";
 
+$max-gutter: 170px;
 
 * {
   margin: 0;
@@ -21,7 +22,7 @@ body {
 
 .main-container {
   @include mixin.center-flex();
-  --settings-gutter: clamp(100px, calc(50% - 550px), 170px);
+  --settings-gutter: clamp(100px, 50vw - 550px, #{$max-gutter});
   margin-top: 114px;
 }
 
@@ -56,68 +57,87 @@ body {
   }
 
   .settings-actions {
-    $padding: 20px;
+    $gap: 16px;
 
-    flex-shrink: 0;
-    align-self: center;
-    @include mixin.center-flex(row);
-    width: max-content;
+    @include mixin.center-flex(row, flex-start);
+    --settings-expand: 0s;
+    width: 100%;
     height: 81px;
     background-color: colors.$settings-panel;
-    padding-inline: $padding;
-    transition: padding-inline 0.3s ease-in-out;
+    padding-inline: 20px;
 
-    @media (width > 52rem) {
-      box-sizing: content-box;
-      min-width: 576px - 2 * $padding;
-
-      &:has(.btn-start:enabled:is(:hover, :focus-visible)) {
-        padding-inline-end: $padding + vars.$start-growth;
-      }
-
-      .btn-start {
-        transform-origin: left center;
-      }
+    @media (width > responsive.$tablet) {
+      align-self: flex-start;
+      width: max-content;
+      min-width: 100%;
+      // Reserve the same space to the right even when the page gutter narrows.
+      margin-inline-start: calc(var(--settings-gutter) - $max-gutter);
     }
 
     .settings-items {
-      @include mixin.center-flex(row, flex-start, center);
-      flex-shrink: 0;
-      gap: 16px;
+      @include mixin.center-flex(row, space-between, center);
+      width: 100%;
+      gap: $gap;
 
       .settings-summary {
-        @include mixin.center-flex(row, flex-start, center);
-        gap: 16px;
+        display: grid;
+        // The compact and expanded rows use the same five tracks so they can animate together.
+        grid-template-columns: 113px 27px 56px 27px 107px;
+        align-items: center;
+        flex: none;
+        gap: $gap;
         white-space: nowrap;
+        transition: grid-template-columns var(--settings-expand), column-gap var(--settings-expand);
 
         > span {
-          flex-shrink: 0;
-          justify-content: flex-start;
+          align-self: stretch;
+          min-width: 0;
           overflow: clip;
         }
       }
 
       .settings-separator {
-        flex-shrink: 0;
+        justify-self: center;
         width: 27px;
         height: 56px;
-
-        @media (prefers-reduced-motion: no-preference) {
-          transition: width 0.3s, height 0.3s;
-          transition-timing-function: cubic-bezier(0.16, 0.9, 0.3, 1.25);
-        }
+        transition: width var(--settings-expand), height var(--settings-expand);
       }
 
       .btn-start {
-        transition: transform 0.3s ease-in-out, background-color 0.2s ease;
+        transition: transform 0.3s ease-in-out, margin-inline-end 0.3s ease-in-out, background-color 0.2s ease;
         flex-shrink: 0;
+        transform-origin: left center;
+
+        @media (width > responsive.$tablet) {
+          &:enabled:is(:hover, :focus-visible) {
+            margin-inline-end: vars.$start-growth;
+          }
+        }
       }
     }
 
-    &.is-selected .settings-separator {
-      content: url("/assets/icons/settings-separator-selected.svg");
-      width: 37px;
-      height: 60px;
+    &.is-selected {
+      @media (prefers-reduced-motion: no-preference) {
+        --settings-expand: 0.3s cubic-bezier(0.16, 0.9, 0.3, 1.25);
+      }
+
+      .settings-separator {
+        content: url("/assets/icons/settings-separator-selected.svg");
+      }
+
+      @media (width > responsive.$tablet) {
+        .settings-summary {
+          // Reserve the widest labels and the full size of both animated separators.
+          grid-template-columns: 156px 37px 125px 37px 136px;
+          grid-template-rows: 60px;
+          gap: 11px;
+        }
+
+        .settings-separator {
+          width: 37px;
+          height: 60px;
+        }
+      }
     }
   }
 

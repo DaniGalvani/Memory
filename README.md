@@ -21,8 +21,8 @@ Vite opens the game in your browser. If a tab doesn't open automatically, open t
 
 ## How to play
 
-1. Select **Play**. Choose a theme, decide whether **Blue** or **Orange** goes first, and pick a board size of **16, 24, or 36 cards** (8, 12, or 18 pairs).
-2. Once you've made all three choices, select **Start** to begin the game.
+1. Select **Play**. Keep the **Code vibes** theme or choose another one. Choose whether **Blue** or **Orange** goes first and pick **16, 24, or 36 cards** (8, 12, or 18 pairs).
+2. Once the settings bar shows all three choices, select **Start** to begin the game.
 3. On your turn, flip two cards.
    - If the cards **match**, they stay face up. You earn one point and take another turn.
    - If the cards **don't match**, they flip back after one second. The other player takes the next turn.
