@@ -1,16 +1,6 @@
 /** @file Resolves the initial game settings from the URL and saved board size. */
 import { cardImagesByTheme } from "./cardImages";
-import type { Player } from "./types";
-
-/** Name of a theme with a registered set of card images. */
-type Theme = keyof typeof cardImagesByTheme;
-
-/** Initial choices used to build the board and restore the settings on exit. */
-export type GameSettings = {
-  theme: Theme;
-  startingPlayer: Player;
-  cardCount: number;
-};
+import type { GameSettings, Theme } from "./types";
 
 /** Supported board sizes, counted in individual cards. */
 const validCounts = [16, 24, 36];
@@ -34,17 +24,25 @@ function isTheme(value: string): value is Theme {
  * @param savedCount - Previously saved card count, or `null` if none exists.
  * @returns The validated settings for a new game.
  */
-export function parseGameSettings(parameters: URLSearchParams, savedCount: string | null): GameSettings {
+export function parseGameSettings(
+  parameters: URLSearchParams,
+  savedCount: string | null
+): GameSettings {
   const theme = parameters.get("theme") ?? "";
-  const requested = Number(parameters.get("cards"));
-  const saved = Number(savedCount);
-  const fallback = validCounts.includes(saved) ? saved : 16;
-
   return {
     theme: isTheme(theme) ? theme : "theme1",
     startingPlayer: parameters.get("player") === "orange" ? "orange" : "blue",
-    cardCount: validCounts.includes(requested) ? requested : fallback,
+    cardCount: resolveCardCount(parameters.get("cards"), savedCount),
   };
+}
+
+/** Uses the requested board size, then the saved size, then the default. */
+function resolveCardCount(requestedCount: string | null, savedCount: string | null): number {
+  const requested = Number(requestedCount);
+  if (validCounts.includes(requested)) return requested;
+
+  const saved = Number(savedCount);
+  return validCounts.includes(saved) ? saved : 16;
 }
 
 /**
@@ -52,12 +50,17 @@ export function parseGameSettings(parameters: URLSearchParams, savedCount: strin
  * Updates legacy 32-card links to 36 cards without adding a history entry.
  *
  * @returns The initial settings for the current board.
+ * @throws {DOMException} If the browser blocks storage access or the history update.
  */
 export function readGameSettings(): GameSettings {
   const parameters = new URLSearchParams(window.location.search);
   if (parameters.get("cards") === "32") {
     parameters.set("cards", "36");
-    window.history.replaceState(null, "", `${window.location.pathname}?${parameters}${window.location.hash}`);
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}?${parameters}${window.location.hash}`
+    );
   }
   return parseGameSettings(parameters, localStorage.getItem("cardCount"));
 }

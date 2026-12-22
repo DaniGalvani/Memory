@@ -7,8 +7,8 @@ import { cardImagesByTheme } from "./cardImages";
 import { setupDialogs, showGameOver } from "./dialogs";
 import { createCardPairs, createGame } from "./game";
 import { readGameSettings } from "./gameSettings";
-import { renderCard, renderScore, showCurrentPlayer } from "./templates/playboard";
-import type { Player } from "./types";
+import { renderCard } from "./templates/playboard";
+import type { Game, MatchResult, Player } from "./types";
 
 /** Time in milliseconds that a mismatched pair stays face up. */
 const flipBackDelayMs = 1000;
@@ -47,41 +47,76 @@ function enablePairMatching(board: HTMLElement, cards: string[], startingPlayer:
   const buttons = board.querySelectorAll<HTMLButtonElement>(".card");
   showCurrentPlayer(startingPlayer);
 
-  buttons.forEach((card, index) => {
-    card.addEventListener("click", () => handleCardClick(card, index));
-  });
-
-  /**
-   * Reveals a playable card and displays the outcome of the second selection.
-   * Matching cards stay face up. A mismatch starts the flip-back timer.
-   * The last match triggers the final score dialog.
-   *
-   * @param card - Button the player selected.
-   * @param index - Zero-based position of the card in the shuffled deck.
-   */
-  function handleCardClick(card: HTMLButtonElement, index: number) {
-    const result = game.flipCard(index);
-    if (!result) return;
-    card.classList.add("flipped");
-    if (result.type === "first") return;
-
-    const first = buttons[result.first]!;
-    if (result.type === "mismatch") return scheduleFlipBack(first, card);
-
-    first.disabled = true;
-    card.disabled = true;
-    renderScore(result.player, result.scores[result.player]);
-    if (result.complete) window.setTimeout(() => showGameOver(result.scores), gameOverDelayMs);
-  }
-
-  /** Hides both cards after a mismatch and passes the turn to the next player. */
-  function scheduleFlipBack(first: HTMLButtonElement, second: HTMLButtonElement) {
-    window.setTimeout(() => {
-      first.classList.remove("flipped");
-      second.classList.remove("flipped");
-      showCurrentPlayer(game.finishFlipBack());
-    }, flipBackDelayMs);
+  for (const [index, card] of buttons.entries()) {
+    card.addEventListener("click", () => handleCardClick(game, buttons, index));
   }
 }
 
-document.addEventListener("DOMContentLoaded", initializeGame);
+/**
+ * Reveals a playable card and displays the outcome of the second selection.
+ *
+ * @param game - Game for this board.
+ * @param buttons - Card buttons in deck order.
+ * @param index - Zero-based position of the card the player selected.
+ */
+function handleCardClick(game: Game, buttons: NodeListOf<HTMLButtonElement>, index: number) {
+  const result = game.flipCard(index);
+  if (!result) return;
+
+  const card = buttons[index]!;
+  card.classList.add("flipped");
+  if (result.type === "first") return;
+
+  const first = buttons[result.first]!;
+  if (result.type === "mismatch") return scheduleFlipBack(game, first, card);
+  showMatch(first, card, result);
+}
+
+/** Keeps a matching pair face up, updates the score, and ends the game after the last pair. */
+function showMatch(first: HTMLButtonElement, second: HTMLButtonElement, result: MatchResult) {
+  first.disabled = true;
+  second.disabled = true;
+  renderScore(result.player, result.scores[result.player]);
+  if (result.complete) window.setTimeout(() => showGameOver(result.scores), gameOverDelayMs);
+}
+
+/**
+ * Keeps a mismatched pair visible for `flipBackDelayMs`, then hides
+ * both cards and updates the turn indicator for the next player.
+ *
+ * @param game - Game waiting for the pair to flip back.
+ * @param first - Button for the first card revealed this turn.
+ * @param second - Button for the card that did not match the first.
+ */
+function scheduleFlipBack(game: Game, first: HTMLButtonElement, second: HTMLButtonElement) {
+  window.setTimeout(() => {
+    first.classList.remove("flipped");
+    second.classList.remove("flipped");
+    showCurrentPlayer(game.finishFlipBack());
+  }, flipBackDelayMs);
+}
+
+/**
+ * Updates the current player indicator and its screen reader label.
+ *
+ * @param player - Color of the player whose turn it is.
+ */
+function showCurrentPlayer(player: Player) {
+  document.body.classList.toggle("player-blue", player === "blue");
+  document.body.classList.toggle("player-orange", player === "orange");
+  document
+    .querySelector(".player-marker")
+    ?.setAttribute("aria-label", player === "orange" ? "Orange player" : "Blue player");
+}
+
+/**
+ * Updates the number of pairs shown for one player.
+ *
+ * @param player - The player whose score is being updated.
+ * @param points - The number of pairs for the player.
+ */
+function renderScore(player: Player, points: number) {
+  document.querySelector(`.points-${player}`)!.textContent = String(points);
+}
+
+initializeGame();

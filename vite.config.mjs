@@ -3,7 +3,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
   build: {
     rolldownOptions: {
-      input: ["index.html", "settings.html", "playboard.html"],
+      input: ["index.html", "src/settings.html", "src/playboard.html"],
     },
   },
 });

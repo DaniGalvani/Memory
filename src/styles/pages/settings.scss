@@ -3,7 +3,7 @@
 @use "/src/styles/base/colors" as colors;
 @use "/src/styles/components/buttons" as buttons;
 @use "/src/styles/base/variables" as vars;
-@use "../layout/responsive";
+@use "../layout/responsive" as responsive;
 
 $max-gutter: 170px;
 
@@ -91,6 +91,7 @@ body {
 
         > span {
           align-self: stretch;
+          justify-content: center;
           min-width: 0;
           overflow: clip;
         }

@@ -2,7 +2,7 @@
  * @file Creates shuffled decks and manages turns, matching, and scoring
  * independently of the user interface.
  */
-import type { Player, Scores } from "./types";
+import type { FlipResult, GameState, MatchResult, Player, Scores } from "./types";
 
 /**
  * Shuffles a copy of the array using the Fisher-Yates algorithm.
@@ -30,22 +30,19 @@ function shuffle<T>(items: readonly T[]): T[] {
  * or there are too few images to create all the pairs.
  */
 export function createCardPairs(cardCount: number, images: readonly string[]): string[] {
-  if (!Number.isInteger(cardCount) || cardCount < 2 || cardCount % 2 !== 0 || cardCount > images.length * 2) {
-    throw new Error("Die Kartenanzahl muss gerade sein und es müssen genügend Motive vorhanden sein.");
+  if (
+    !Number.isInteger(cardCount) ||
+    cardCount < 2 ||
+    cardCount % 2 !== 0 ||
+    cardCount > images.length * 2
+  ) {
+    throw new Error(
+      "Die Kartenanzahl muss gerade sein und es müssen genügend Motive vorhanden sein."
+    );
   }
   const selected = shuffle(images).slice(0, cardCount / 2);
   return shuffle([...selected, ...selected]);
 }
-
-/**
- * Outcome of a valid card selection. The second selection identifies the
- * first card by index. A match also includes a snapshot of both scores
- * and indicates whether all pairs have been found.
- */
-type FlipResult =
-  | { type: "first" }
-  | { type: "mismatch"; first: number }
-  | { type: "match"; first: number; player: Player; scores: Scores; complete: boolean };
 
 /**
  * Starts a two-player game with no cards revealed and both scores at zero.
@@ -53,76 +50,108 @@ type FlipResult =
  *
  * @param cards - Shuffled image URLs, one per card, in board order.
  * @param startingPlayer - Color of the player who takes the first turn.
- * @returns The functions that select a card and finish a pending flip-back.
+ * @returns An object with `flipCard` to select a card and `finishFlipBack`
+ * to pass the turn once a mismatched pair is hidden.
  */
 export function createGame(cards: readonly string[], startingPlayer: Player) {
-  const matched = new Set<number>();
-  const scores: Scores = { blue: 0, orange: 0 };
-  let currentPlayer = startingPlayer;
-  let firstCard: number | null = null;
-  let waitingForFlipBack = false;
+  const state: GameState = {
+    cards,
+    matched: new Set(),
+    scores: { blue: 0, orange: 0 },
+    currentPlayer: startingPlayer,
+    firstCard: null,
+    waitingForFlipBack: false,
+  };
+  return {
+    flipCard: (index: number) => flipCard(state, index),
+    finishFlipBack: () => finishFlipBack(state),
+  };
+}
 
-  /**
-   * Records the first selection or checks the pair on the second selection.
-   * A match earns one point and another turn. A mismatch blocks further
-   * selections until the caller invokes `finishFlipBack()`.
-   *
-   * @param index - Zero-based position of the selected card in the deck.
-   * @returns The selection outcome, or `null` for an invalid index, an already
-   * revealed card, or any selection during the flip-back delay.
-   */
-  function flipCard(index: number): FlipResult | null {
-    if (waitingForFlipBack || index === firstCard || matched.has(index) || cards[index] === undefined) {
-      return null;
-    }
+/** Only an unclaimed, face-down card can be flipped while the board is unlocked. */
+function canFlipCard(state: GameState, index: number): boolean {
+  return (
+    !state.waitingForFlipBack &&
+    index !== state.firstCard &&
+    !state.matched.has(index) &&
+    state.cards[index] !== undefined
+  );
+}
 
-    if (firstCard === null) {
-      firstCard = index;
-      return { type: "first" };
-    }
+/**
+ * Records the first selection or checks the pair on the second selection.
+ * A match earns one point and another turn. A mismatch blocks further
+ * selections until the caller invokes `finishFlipBack()`.
+ *
+ * @param state - Current game.
+ * @param index - Zero-based position of the selected card in the deck.
+ * @returns The selection outcome, or `null` if the card cannot be flipped.
+ */
+function flipCard(state: GameState, index: number): FlipResult | null {
+  if (!canFlipCard(state, index)) return null;
 
-    return resolvePair(firstCard, index);
+  if (state.firstCard === null) {
+    state.firstCard = index;
+    return { type: "first" };
   }
 
-  /** Clears the selection and blocks further flips if the cards differ. */
-  function resolvePair(first: number, second: number): FlipResult {
-    firstCard = null;
-    if (cards[first] !== cards[second]) {
-      waitingForFlipBack = true;
-      return { type: "mismatch", first };
-    }
-    return recordMatch(first, second);
-  }
+  return resolvePair(state, state.firstCard, index);
+}
 
-  /** Marks both cards as matched and awards the current player one point. */
-  function recordMatch(first: number, second: number): FlipResult {
-    matched.add(first);
-    matched.add(second);
-    scores[currentPlayer]++;
-    return {
-      type: "match",
-      first,
-      player: currentPlayer,
-      scores: { ...scores },
-      complete: matched.size === cards.length,
-    };
+/**
+ * Clears the first selection and compares the two cards. A mismatch
+ * blocks further selections until both cards have been hidden.
+ *
+ * @param state - Current game.
+ * @param first - Zero-based index of the first card revealed this turn.
+ * @param second - Zero-based index of the newly revealed card.
+ * @returns A mismatch identifying the first card, or the recorded match.
+ */
+function resolvePair(state: GameState, first: number, second: number): FlipResult {
+  state.firstCard = null;
+  if (state.cards[first] !== state.cards[second]) {
+    state.waitingForFlipBack = true;
+    return { type: "mismatch", first };
   }
+  return recordMatch(state, first, second);
+}
 
-  /**
-   * Passes the turn and allows new selections after the caller hides a
-   * mismatched pair. Repeated calls have no effect until the next mismatch.
-   *
-   * @returns The player whose turn it is now.
-   */
-  function finishFlipBack(): Player {
-    if (waitingForFlipBack) {
-      currentPlayer = currentPlayer === "blue" ? "orange" : "blue";
-      waitingForFlipBack = false;
-    }
-    return currentPlayer;
+/**
+ * Marks both cards as matched and awards the current player one point.
+ *
+ * @param state - Current game.
+ * @param first - Zero-based index of the first card in the pair.
+ * @param second - Zero-based index of the second card in the pair.
+ * @returns The first card's index, the scoring player, a snapshot of the
+ * updated scores, and whether this pair completes the board.
+ */
+function recordMatch(state: GameState, first: number, second: number): MatchResult {
+  const { matched, scores, currentPlayer } = state;
+  matched.add(first);
+  matched.add(second);
+  scores[currentPlayer]++;
+  return {
+    type: "match",
+    first,
+    player: currentPlayer,
+    scores: { ...scores },
+    complete: matched.size === state.cards.length,
+  };
+}
+
+/**
+ * Passes the turn and allows new selections after the caller hides a
+ * mismatched pair. Repeated calls have no effect until the next mismatch.
+ *
+ * @param state - Current game.
+ * @returns The player whose turn it is now.
+ */
+function finishFlipBack(state: GameState): Player {
+  if (state.waitingForFlipBack) {
+    state.currentPlayer = state.currentPlayer === "blue" ? "orange" : "blue";
+    state.waitingForFlipBack = false;
   }
-
-  return { flipCard, finishFlipBack };
+  return state.currentPlayer;
 }
 
 /**

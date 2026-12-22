@@ -2,7 +2,7 @@
 @use "./abstract/mixin" as mixin;
 @use "./components/buttons" as buttons;
 @use "./base/colors" as colors;
-@use "./layout/responsive";
+@use "./layout/responsive" as responsive;
 
 * {
   margin: 0;
@@ -54,4 +54,4 @@ body {
   }
 }
 
-@include responsive.start-page;
+@include responsive.start-page();

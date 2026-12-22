@@ -1,6 +1,12 @@
-import type { Player, Scores } from "../types";
+/** @file Renders the card buttons used on the game board. */
 
-/** Builds the markup for a single face-down card. */
+/**
+ * Builds a face-down card with a one-based card number in its accessible label.
+ *
+ * @param image - URL of the image revealed when the card is flipped.
+ * @param index - Zero-based position of the card in the shuffled deck.
+ * @returns HTML for a single card button with its cover and image.
+ */
 export function renderCard(image: string, index: number) {
   return `
     <button class="card" type="button" aria-label="Karte ${index + 1} umdrehen">
@@ -10,46 +16,4 @@ export function renderCard(image: string, index: number) {
       </div>
     </button>
   `;
-}
-
-/**
- * Updates the current player indicator and its screen reader label.
- *
- * @param player - Color of the player whose turn it is.
- */
-export function showCurrentPlayer(player: Player) {
-  document.body.classList.toggle("player-blue", player === "blue");
-  document.body.classList.toggle("player-orange", player === "orange");
-  document.querySelector(".player-marker")?.setAttribute("aria-label", player === "orange" ? "Orange player" : "Blue player");
-}
-
-/** Updates the number of pairs shown for one player. */
-export function renderScore(player: Player, points: number) {
-  document.querySelector(`.points-${player}`)!.textContent = String(points);
-}
-
-/** Fills in the final scores before the game-over dialog opens. */
-export function renderFinalScores(scores: Scores) {
-  document.getElementById("final-blue")!.textContent = String(scores.blue);
-  document.getElementById("final-orange")!.textContent = String(scores.orange);
-}
-
-/** Sets the result text and the matching winner illustration. */
-export function renderWinner(winner: HTMLDialogElement, result: Player | "draw") {
-  winner.dataset.result = result;
-  winner.querySelector(".winner__intro")!.textContent = result === "draw" ? "It’s a" : "The winner is";
-  document.getElementById("winner-name")!.textContent = result === "draw" ? "Draw" : `${result} player`;
-}
-
-/** Applies the button labels for the selected theme. */
-export function renderDialogLabels(dialog: HTMLDialogElement, theme: string) {
-  if (theme === "theme2" || theme === "theme4") {
-    dialog.querySelector(".quit-dialog__back")!.textContent = "No, back to game";
-  }
-  if (theme === "theme2") {
-    dialog.querySelector(".quit-dialog__exit")!.textContent = "Yes, quit game";
-  }
-  if (theme !== "theme1") {
-    document.querySelector(".winner__start")!.textContent = "Home";
-  }
 }

@@ -1,3 +1,6 @@
+/** @file Resolves each theme's SVG files to card image URLs relative to this module. */
+
+/** Programming tools and logos for the Code vibes theme. */
 const cardImagesTheme1 = [
   "angular-card.svg",
   "bs-card.svg",
@@ -19,6 +22,7 @@ const cardImagesTheme1 = [
   "vue-card.svg",
 ].map((filename) => new URL(`../assets/img/cards/theme1/${filename}`, import.meta.url).href);
 
+/** Game icons and characters for the Gaming theme. */
 const cardImagesTheme2 = [
   "banana.svg",
   "coin.svg",
@@ -40,6 +44,7 @@ const cardImagesTheme2 = [
   "todd.svg",
 ].map((filename) => new URL(`../assets/img/cards/theme2/${filename}`, import.meta.url).href);
 
+/** Illustrations from the DA Project theme. */
 const cardImagesTheme3 = [
   "basket.svg",
   "cookhut.svg",
@@ -61,6 +66,7 @@ const cardImagesTheme3 = [
   "wave.svg",
 ].map((filename) => new URL(`../assets/img/cards/theme3/${filename}`, import.meta.url).href);
 
+/** Card images for the Foods theme. */
 const cardImagesTheme4 = [
   "bowl.svg",
   "brezel.svg",
