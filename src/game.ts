@@ -8,8 +8,8 @@ import type { FlipResult, GameState, MatchResult, Player, Scores } from "./types
  * Shuffles a copy of the array using the Fisher-Yates algorithm.
  *
  * @template T - Type of the array elements.
- * @param items - Array to shuffle. The original array remains unchanged.
- * @returns A new array with the elements in random order.
+ * @param {readonly T[]} items - Array to shuffle. The original array remains unchanged.
+ * @returns {T[]} A new array with the elements in random order.
  */
 function shuffle<T>(items: readonly T[]): T[] {
   const shuffled = [...items];
@@ -23,9 +23,9 @@ function shuffle<T>(items: readonly T[]): T[] {
 /**
  * Randomly selects one image per pair and shuffles all the cards.
  *
- * @param cardCount - Total number of cards on the board.
- * @param images - URLs of the distinct images in the selected theme.
- * @returns A shuffled list in which each selected image URL appears twice.
+ * @param {number} cardCount - Total number of cards on the board.
+ * @param {readonly string[]} images - URLs of the distinct images in the selected theme.
+ * @returns {string[]} A shuffled list in which each selected image URL appears twice.
  * @throws {Error} If the card count is not a positive even integer
  * or there are too few images to create all the pairs.
  */
@@ -48,9 +48,9 @@ export function createCardPairs(cardCount: number, images: readonly string[]): s
  * Starts a two-player game with no cards revealed and both scores at zero.
  * Each card has a unique position. Two cards match if they share an image URL.
  *
- * @param cards - Shuffled image URLs, one per card, in board order.
- * @param startingPlayer - Color of the player who takes the first turn.
- * @returns An object with `flipCard` to select a card and `finishFlipBack`
+ * @param {readonly string[]} cards - Shuffled image URLs, one per card, in board order.
+ * @param {Player} startingPlayer - Color of the player who takes the first turn.
+ * @returns {import("./types").Game} An object with `flipCard` to select a card and `finishFlipBack`
  * to pass the turn once a mismatched pair is hidden.
  */
 export function createGame(cards: readonly string[], startingPlayer: Player) {
@@ -63,12 +63,29 @@ export function createGame(cards: readonly string[], startingPlayer: Player) {
     waitingForFlipBack: false,
   };
   return {
+    /**
+     * Selects a card in this game.
+     *
+     * @param {number} index - Zero-based position of the card in the deck.
+     * @returns {FlipResult | null} The selection outcome, or `null` if the move is invalid.
+     */
     flipCard: (index: number) => flipCard(state, index),
+    /**
+     * Resumes play once a mismatched pair is hidden.
+     *
+     * @returns {Player} The player whose turn it is now.
+     */
     finishFlipBack: () => finishFlipBack(state),
   };
 }
 
-/** Only an unclaimed, face-down card can be flipped while the board is unlocked. */
+/**
+ * Checks whether the player can reveal the selected card.
+ *
+ * @param {GameState} state - Current game.
+ * @param {number} index - Zero-based position of the card in the deck.
+ * @returns {boolean} `true` if the board is unlocked and the card exists and is face down.
+ */
 function canFlipCard(state: GameState, index: number): boolean {
   return (
     !state.waitingForFlipBack &&
@@ -83,9 +100,9 @@ function canFlipCard(state: GameState, index: number): boolean {
  * A match earns one point and another turn. A mismatch blocks further
  * selections until the caller invokes `finishFlipBack()`.
  *
- * @param state - Current game.
- * @param index - Zero-based position of the selected card in the deck.
- * @returns The selection outcome, or `null` if the card cannot be flipped.
+ * @param {GameState} state - Current game.
+ * @param {number} index - Zero-based position of the selected card in the deck.
+ * @returns {FlipResult | null} The selection outcome, or `null` if the card cannot be flipped.
  */
 function flipCard(state: GameState, index: number): FlipResult | null {
   if (!canFlipCard(state, index)) return null;
@@ -102,10 +119,10 @@ function flipCard(state: GameState, index: number): FlipResult | null {
  * Clears the first selection and compares the two cards. A mismatch
  * blocks further selections until both cards have been hidden.
  *
- * @param state - Current game.
- * @param first - Zero-based index of the first card revealed this turn.
- * @param second - Zero-based index of the newly revealed card.
- * @returns A mismatch identifying the first card, or the recorded match.
+ * @param {GameState} state - Current game.
+ * @param {number} first - Zero-based index of the first card revealed this turn.
+ * @param {number} second - Zero-based index of the newly revealed card.
+ * @returns {FlipResult} A mismatch identifying the first card, or the recorded match.
  */
 function resolvePair(state: GameState, first: number, second: number): FlipResult {
   state.firstCard = null;
@@ -119,10 +136,10 @@ function resolvePair(state: GameState, first: number, second: number): FlipResul
 /**
  * Marks both cards as matched and awards the current player one point.
  *
- * @param state - Current game.
- * @param first - Zero-based index of the first card in the pair.
- * @param second - Zero-based index of the second card in the pair.
- * @returns The first card's index, the scoring player, a snapshot of the
+ * @param {GameState} state - Current game.
+ * @param {number} first - Zero-based index of the first card in the pair.
+ * @param {number} second - Zero-based index of the second card in the pair.
+ * @returns {MatchResult} The first card's index, the scoring player, a snapshot of the
  * updated scores, and whether this pair completes the board.
  */
 function recordMatch(state: GameState, first: number, second: number): MatchResult {
@@ -143,8 +160,8 @@ function recordMatch(state: GameState, first: number, second: number): MatchResu
  * Passes the turn and allows new selections after the caller hides a
  * mismatched pair. Repeated calls have no effect until the next mismatch.
  *
- * @param state - Current game.
- * @returns The player whose turn it is now.
+ * @param {GameState} state - Current game.
+ * @returns {Player} The player whose turn it is now.
  */
 function finishFlipBack(state: GameState): Player {
   if (state.waitingForFlipBack) {
@@ -157,8 +174,8 @@ function finishFlipBack(state: GameState): Player {
 /**
  * Determines the outcome by comparing the number of pairs each player found.
  *
- * @param scores - Final scores for both players.
- * @returns The winning player's color, or `"draw"` if the scores are equal.
+ * @param {Scores} scores - Final scores for both players.
+ * @returns {Player | "draw"} The winning player's color, or `"draw"` if the scores are equal.
  */
 export function getWinner(scores: Scores): Player | "draw" {
   if (scores.blue === scores.orange) return "draw";

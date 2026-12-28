@@ -18,6 +18,8 @@ const gameOverDelayMs = 500;
 /**
  * Reads the game settings, applies the theme, and renders a shuffled deck.
  * Sets up the dialogs and enables card selection if the board is present.
+ *
+ * @returns {void}
  */
 function initializeGame() {
   const board = document.getElementById("playcards");
@@ -38,9 +40,10 @@ function initializeGame() {
  * Connects each card button to its position in the deck and displays
  * the starting player.
  *
- * @param board - Game board containing the card buttons.
- * @param cards - Image URLs in the same order as the buttons on the board.
- * @param startingPlayer - Color of the player who turns over the first card.
+ * @param {HTMLElement} board - Game board containing the card buttons.
+ * @param {string[]} cards - Image URLs in the same order as the buttons on the board.
+ * @param {Player} startingPlayer - Color of the player who turns over the first card.
+ * @returns {void}
  */
 function enablePairMatching(board: HTMLElement, cards: string[], startingPlayer: Player) {
   const game = createGame(cards, startingPlayer);
@@ -55,9 +58,10 @@ function enablePairMatching(board: HTMLElement, cards: string[], startingPlayer:
 /**
  * Reveals a playable card and displays the outcome of the second selection.
  *
- * @param game - Game for this board.
- * @param buttons - Card buttons in deck order.
- * @param index - Zero-based position of the card the player selected.
+ * @param {Game} game - Game for this board.
+ * @param {NodeListOf<HTMLButtonElement>} buttons - Card buttons in deck order.
+ * @param {number} index - Zero-based position of the card the player selected.
+ * @returns {void}
  */
 function handleCardClick(game: Game, buttons: NodeListOf<HTMLButtonElement>, index: number) {
   const result = game.flipCard(index);
@@ -72,7 +76,15 @@ function handleCardClick(game: Game, buttons: NodeListOf<HTMLButtonElement>, ind
   showMatch(first, card, result);
 }
 
-/** Keeps a matching pair face up, updates the score, and ends the game after the last pair. */
+/**
+ * Keeps a matching pair face up, updates the score, and schedules the final
+ * score dialog after the last pair.
+ *
+ * @param {HTMLButtonElement} first - Button for the first card in the pair.
+ * @param {HTMLButtonElement} second - Button for the second card in the pair.
+ * @param {MatchResult} result - Match details, including the updated scores and completion flag.
+ * @returns {void}
+ */
 function showMatch(first: HTMLButtonElement, second: HTMLButtonElement, result: MatchResult) {
   first.disabled = true;
   second.disabled = true;
@@ -84,9 +96,10 @@ function showMatch(first: HTMLButtonElement, second: HTMLButtonElement, result: 
  * Keeps a mismatched pair visible for `flipBackDelayMs`, then hides
  * both cards and updates the turn indicator for the next player.
  *
- * @param game - Game waiting for the pair to flip back.
- * @param first - Button for the first card revealed this turn.
- * @param second - Button for the card that did not match the first.
+ * @param {Game} game - Game waiting for the pair to flip back.
+ * @param {HTMLButtonElement} first - Button for the first card revealed this turn.
+ * @param {HTMLButtonElement} second - Button for the card that did not match the first.
+ * @returns {void}
  */
 function scheduleFlipBack(game: Game, first: HTMLButtonElement, second: HTMLButtonElement) {
   window.setTimeout(() => {
@@ -99,7 +112,8 @@ function scheduleFlipBack(game: Game, first: HTMLButtonElement, second: HTMLButt
 /**
  * Updates the current player indicator and its screen reader label.
  *
- * @param player - Color of the player whose turn it is.
+ * @param {Player} player - Color of the player whose turn it is.
+ * @returns {void}
  */
 function showCurrentPlayer(player: Player) {
   document.body.classList.toggle("player-blue", player === "blue");
@@ -112,8 +126,9 @@ function showCurrentPlayer(player: Player) {
 /**
  * Updates the number of pairs shown for one player.
  *
- * @param player - The player whose score is being updated.
- * @param points - The number of pairs for the player.
+ * @param {Player} player - The player whose score is being updated.
+ * @param {number} points - The number of pairs for the player.
+ * @returns {void}
  */
 function renderScore(player: Player, points: number) {
   document.querySelector(`.points-${player}`)!.textContent = String(points);

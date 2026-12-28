@@ -9,10 +9,11 @@ const scoreDurationMs = 2000;
  * Applies the theme's labels and connects the exit button to the confirmation dialog.
  * Confirming the exit sends the original settings back to the settings page.
  *
- * @param settings - Choices made at the start of the game.
- * @param settings.theme - Theme used for the dialog labels.
- * @param settings.startingPlayer - Original starting player, regardless of whose turn it is now.
- * @param settings.cardCount - Total number of cards on the board.
+ * @param {GameSettings} settings - Choices made at the start of the game.
+ * @param {GameSettings["theme"]} settings.theme - Theme used for the dialog labels.
+ * @param {Player} settings.startingPlayer - Player selected to go first, restored on exit.
+ * @param {number} settings.cardCount - Total number of cards on the board.
+ * @returns {void}
  */
 export function setupDialogs({ theme, startingPlayer, cardCount }: GameSettings) {
   const dialog = document.querySelector<HTMLDialogElement>("#quit-dialog")!;
@@ -31,7 +32,8 @@ export function setupDialogs({ theme, startingPlayer, cardCount }: GameSettings)
  * Closing the dialog, either manually or when the timer expires, cancels
  * the timer and opens the winner or draw announcement.
  *
- * @param scores - Number of pairs each player found.
+ * @param {Scores} scores - Number of pairs each player found.
+ * @returns {void}
  */
 export function showGameOver(scores: Scores) {
   const gameOver = document.querySelector<HTMLDialogElement>("#game-over")!;
@@ -43,7 +45,13 @@ export function showGameOver(scores: Scores) {
   gameOver.addEventListener("close", () => handleGameOverClose(timer, scores), { once: true });
 }
 
-/** Cancels the pending close timer and announces the winner or draw. */
+/**
+ * Cancels the pending close timer and announces the winner or draw.
+ *
+ * @param {number} timer - ID of the timeout that closes the final score dialog.
+ * @param {Scores} scores - Final scores used to determine the winner.
+ * @returns {void}
+ */
 function handleGameOverClose(timer: number, scores: Scores) {
   window.clearTimeout(timer);
   const winner = document.querySelector<HTMLDialogElement>("#winner")!;
@@ -55,8 +63,9 @@ function handleGameOverClose(timer: number, scores: Scores) {
  * Updates the exit confirmation buttons and the winner dialog's home link
  * where the selected theme uses different wording.
  *
- * @param dialog - Exit confirmation dialog containing the two buttons.
- * @param theme - Theme identifier used to choose the labels.
+ * @param {HTMLDialogElement} dialog - Exit confirmation dialog containing the two buttons.
+ * @param {string} theme - Theme identifier used to choose the labels.
+ * @returns {void}
  */
 function renderDialogLabels(dialog: HTMLDialogElement, theme: string) {
   if (theme === "theme2" || theme === "theme4") {
@@ -73,7 +82,8 @@ function renderDialogLabels(dialog: HTMLDialogElement, theme: string) {
 /**
  * Fills in the final scores before the game-over dialog opens.
  *
- * @param scores - The final scores for both players.
+ * @param {Scores} scores - The final scores for both players.
+ * @returns {void}
  */
 function renderFinalScores(scores: Scores) {
   document.getElementById("final-blue")!.textContent = String(scores.blue);
@@ -83,8 +93,9 @@ function renderFinalScores(scores: Scores) {
 /**
  * Sets the result text and the matching winner illustration.
  *
- * @param winner - The dialog element for the winner announcement.
- * @param result - The result of the game, either a player color or "draw".
+ * @param {HTMLDialogElement} winner - The dialog element for the winner announcement.
+ * @param {Player | "draw"} result - The result of the game, either a player color or "draw".
+ * @returns {void}
  */
 function renderWinner(winner: HTMLDialogElement, result: Player | "draw") {
   winner.dataset.result = result;
