@@ -1,7 +1,7 @@
 /** @file Resolves each theme's SVG files to card image URLs relative to this module. */
 
 /** Programming tools and logos for the Code vibes theme. */
-const cardImagesTheme1 = [
+const codeVibesCardImages = [
   "angular-card.svg",
   "bs-card.svg",
   "css-card.svg",
@@ -23,7 +23,7 @@ const cardImagesTheme1 = [
 ].map((filename) => new URL(`../../assets/img/cards/theme1/${filename}`, import.meta.url).href);
 
 /** Game icons and characters for the Gaming theme. */
-const cardImagesTheme2 = [
+const gamingCardImages = [
   "banana.svg",
   "coin.svg",
   "controller.svg",
@@ -45,7 +45,7 @@ const cardImagesTheme2 = [
 ].map((filename) => new URL(`../../assets/img/cards/theme2/${filename}`, import.meta.url).href);
 
 /** Illustrations from the DA Project theme. */
-const cardImagesTheme3 = [
+const daProjectCardImages = [
   "basket.svg",
   "cookhut.svg",
   "cup.svg",
@@ -67,7 +67,7 @@ const cardImagesTheme3 = [
 ].map((filename) => new URL(`../../assets/img/cards/theme3/${filename}`, import.meta.url).href);
 
 /** Card images for the Foods theme. */
-const cardImagesTheme4 = [
+const foodCardImages = [
   "bowl.svg",
   "brezel.svg",
   "burger.svg",
@@ -90,8 +90,8 @@ const cardImagesTheme4 = [
 
 /** Maps each theme to the image URLs used to create card pairs. */
 export const cardImagesByTheme = {
-  theme1: cardImagesTheme1,
-  theme2: cardImagesTheme2,
-  theme3: cardImagesTheme3,
-  theme4: cardImagesTheme4,
+  theme1: codeVibesCardImages,
+  theme2: gamingCardImages,
+  theme3: daProjectCardImages,
+  theme4: foodCardImages,
 };

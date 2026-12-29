@@ -19,8 +19,6 @@ const settingsActions = document.getElementById('set-actions')!;
 
 /**
  * Restores the selection, updates the preview, and connects the form events.
- *
- * @returns {void}
  */
 function initializeSettings() {
   restoreSettings();
@@ -33,8 +31,6 @@ function initializeSettings() {
 /**
  * Checks radio buttons whose names and values match the URL parameters
  * sent back by the board. Unmatched groups keep their current selection.
- *
- * @returns {void}
  */
 function restoreSettings() {
   const parameters = new URLSearchParams(window.location.search);
@@ -46,8 +42,6 @@ function restoreSettings() {
 /**
  * Enables Start and shows the selection summary when all required groups
  * are complete. Otherwise, disables Start and restores the placeholders.
- *
- * @returns {void}
  */
 function updateSettings() {
   const ready = settingsForm.checkValidity();
@@ -62,8 +56,6 @@ function updateSettings() {
 
 /**
  * Displays the three selected options in the settings bar.
- *
- * @returns {void}
  */
 function showSelectedSettings() {
   const theme = getPreviewOption('theme');
@@ -80,7 +72,6 @@ function showSelectedSettings() {
  * @param {HTMLInputElement | null} theme - Selected theme, or `null` to show "Game theme".
  * @param {HTMLInputElement | null} size - Selected card count, or `null` to show "Board size".
  * @param {HTMLInputElement | null} player - Selected starting player, or `null` to show "Player".
- * @returns {void}
  */
 function renderSettingsSummary(
   theme: HTMLInputElement | null,
@@ -110,8 +101,7 @@ function getPreviewOption(name: 'theme' | 'cards' | 'player') {
  * Saves the selected card count in `localStorage` on form submission
  * so the board can use it when the URL has no valid card count.
  *
- * @returns {void}
- * @throws {DOMException} If the browser blocks storage access or the write exceeds the quota.
+ * @throws If the browser blocks storage access or the write exceeds the quota.
  */
 function saveCardCount() {
   const cardCount = new FormData(settingsForm).get('cards');

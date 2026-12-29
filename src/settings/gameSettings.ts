@@ -8,8 +8,8 @@ const validCounts = [16, 24, 36];
 /**
  * Checks whether the requested theme is available.
  *
- * @param {string} value - Theme name from the URL.
- * @returns {value is Theme} `true` if the name is a key in `cardImagesByTheme`.
+ * @param value - Theme name from the URL.
+ * @returns `true` if the name is a key in `cardImagesByTheme`.
  */
 function isTheme(value: string): value is Theme {
   return Object.hasOwn(cardImagesByTheme, value);
@@ -20,9 +20,9 @@ function isTheme(value: string): value is Theme {
  * starting player to `blue`. A missing or invalid card count falls back to
  * the saved size, then to 16 cards.
  *
- * @param {URLSearchParams} parameters - URL query parameters for `theme`, `player`, and `cards`.
- * @param {string | null} savedCount - Previously saved card count, or `null` if none exists.
- * @returns {GameSettings} The validated settings for a new game.
+ * @param parameters - URL query parameters for `theme`, `player`, and `cards`.
+ * @param savedCount - Previously saved card count, or `null` if none exists.
+ * @returns The validated settings for a new game.
  */
 export function parseGameSettings(
   parameters: URLSearchParams,
@@ -39,9 +39,9 @@ export function parseGameSettings(
 /**
  * Uses the requested board size if valid, then tries the saved size.
  *
- * @param {string | null} requestedCount - Card count from the URL, or `null` if absent.
- * @param {string | null} savedCount - Previously saved card count, or `null` if none exists.
- * @returns {number} The first supported card count, defaulting to 16.
+ * @param requestedCount - Card count from the URL, or `null` if absent.
+ * @param savedCount - Previously saved card count, or `null` if none exists.
+ * @returns The first supported card count, defaulting to 16.
  */
 function resolveCardCount(requestedCount: string | null, savedCount: string | null): number {
   const requested = Number(requestedCount);
@@ -55,8 +55,8 @@ function resolveCardCount(requestedCount: string | null, savedCount: string | nu
  * Reads the current URL and the card count saved in `localStorage`.
  * Updates legacy 32-card links to 36 cards without adding a history entry.
  *
- * @returns {GameSettings} The initial settings for the current board.
- * @throws {DOMException} If the browser blocks storage access or the history update.
+ * @returns The initial settings for the current board.
+ * @throws If the browser blocks storage access or the history update.
  */
 export function readGameSettings(): GameSettings {
   const parameters = new URLSearchParams(window.location.search);
