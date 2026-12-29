@@ -1,6 +1,6 @@
 /** @file Resolves the initial game settings from the URL and saved board size. */
-import { cardImagesByTheme } from "./cardImages";
-import type { GameSettings, Theme } from "./types";
+import { cardImagesByTheme } from "../game/cardImages";
+import type { GameSettings, Theme } from "../types/types";
 
 /** Supported board sizes, counted in individual cards. */
 const validCounts = [16, 24, 36];

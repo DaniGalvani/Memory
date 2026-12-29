@@ -2,13 +2,13 @@
  * @file Sets up the Memory board and displays card flips, turns, and scores
  * for two players.
  */
-import "./styles/pages/playboard.scss";
-import { cardImagesByTheme } from "./cardImages";
+import "../styles/pages/playboard.scss";
+import { cardImagesByTheme } from "../game/cardImages";
 import { setupDialogs, showGameOver } from "./dialogs";
-import { createCardPairs, createGame } from "./game";
-import { readGameSettings } from "./gameSettings";
-import { renderCard } from "./templates/playboard";
-import type { Game, MatchResult, Player } from "./types";
+import { createCardPairs, createGame } from "../game/game";
+import { readGameSettings } from "../settings/gameSettings";
+import { renderCard } from "../templates/playboard";
+import type { Game, MatchResult, Player } from "../types/types";
 
 /** Time in milliseconds that a mismatched pair stays face up. */
 const flipBackDelayMs = 1000;

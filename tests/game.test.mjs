@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { runnerImport } from "vite";
 
-const { createCardPairs, createGame, getWinner } = (await runnerImport("./src/game.ts")).module;
-const { parseGameSettings } = (await runnerImport("./src/gameSettings.ts")).module;
+const { createCardPairs, createGame, getWinner } = (await runnerImport("./src/game/game.ts")).module;
+const { parseGameSettings } = (await runnerImport("./src/settings/gameSettings.ts")).module;
 
 test("every supported board size has exactly two cards per selected image", () => {
   const images = Object.freeze(Array.from({ length: 18 }, (_, index) => `image-${index}`));

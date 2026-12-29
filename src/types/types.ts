@@ -1,6 +1,6 @@
 /** @file Defines the types for game settings, game logic, and the playboard. */
-import type { cardImagesByTheme } from "./cardImages";
-import type { createGame } from "./game";
+import type { cardImagesByTheme } from "../game/cardImages";
+import type { createGame } from "../game/game";
 
 /** Player color used as the key for the player's score. */
 export type Player = "blue" | "orange";

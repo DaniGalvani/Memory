@@ -2,7 +2,7 @@
  * @file Manages the game settings and their preview. The form passes the settings
  * to the game board via the URL and saves the card count in `localStorage`.
  */
-import './styles/pages/settings.scss';
+import '../styles/pages/settings.scss';
 
 /** Form that sends the selected options to the board as URL parameters. */
 const settingsForm = document.querySelector<HTMLFormElement>('#game-settings')!;

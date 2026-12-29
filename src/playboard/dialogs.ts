@@ -1,6 +1,6 @@
 /** @file Manages the exit confirmation, final scores, and winner dialogs. */
-import { getWinner } from "./game";
-import type { GameSettings, Player, Scores } from "./types";
+import { getWinner } from "../game/game";
+import type { GameSettings, Player, Scores } from "../types/types";
 
 /** Duration of both the score animation and the final score display, in milliseconds. */
 const scoreDurationMs = 2000;

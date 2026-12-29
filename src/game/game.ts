@@ -2,7 +2,7 @@
  * @file Creates shuffled decks and manages turns, matching, and scoring
  * independently of the user interface.
  */
-import type { FlipResult, GameState, MatchResult, Player, Scores } from "./types";
+import type { FlipResult, GameState, MatchResult, Player, Scores } from "../types/types";
 
 /**
  * Shuffles a copy of the array using the Fisher-Yates algorithm.
@@ -50,7 +50,7 @@ export function createCardPairs(cardCount: number, images: readonly string[]): s
  *
  * @param {readonly string[]} cards - Shuffled image URLs, one per card, in board order.
  * @param {Player} startingPlayer - Color of the player who takes the first turn.
- * @returns {import("./types").Game} An object with `flipCard` to select a card and `finishFlipBack`
+ * @returns {import("../types/types").Game} An object with `flipCard` to select a card and `finishFlipBack`
  * to pass the turn once a mismatched pair is hidden.
  */
 export function createGame(cards: readonly string[], startingPlayer: Player) {

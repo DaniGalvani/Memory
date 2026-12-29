@@ -37,17 +37,17 @@ The game uses three HTML pages, TypeScript, and SCSS. Vite runs the development 
 | File or directory | Purpose |
 | --- | --- |
 | [index.html](index.html) | Displays the start screen and links to the settings page |
-| [src/settings.ts](src/settings.ts) | Validates the selected options and updates the preview |
-| [src/playboard.ts](src/playboard.ts) | Handles card clicks and displays the current player and scores |
-| [src/game.ts](src/game.ts) | Creates the deck and handles turns, matches, scores, and the winner |
-| [src/cardImages.ts](src/cardImages.ts) | Lists the card images for each theme |
-| [src/gameSettings.ts](src/gameSettings.ts) | Reads the board settings from the URL and the saved board size |
-| [src/dialogs.ts](src/dialogs.ts) | Handles the exit confirmation, final scores, and winner dialogs |
+| [src/settings/settings.ts](src/settings/settings.ts) | Validates the selected options and updates the preview |
+| [src/playboard/playboard.ts](src/playboard/playboard.ts) | Handles card clicks and displays the current player and scores |
+| [src/game/game.ts](src/game/game.ts) | Creates the deck and handles turns, matches, scores, and the winner |
+| [src/game/cardImages.ts](src/game/cardImages.ts) | Lists the card images for each theme |
+| [src/settings/gameSettings.ts](src/settings/gameSettings.ts) | Reads the board settings from the URL and the saved board size |
+| [src/playboard/dialogs.ts](src/playboard/dialogs.ts) | Handles the exit confirmation, final scores, and winner dialogs |
 | [src/templates/playboard.ts](src/templates/playboard.ts) | Builds the HTML for a single card |
 | [src/styles/](src/styles/) | Contains responsive layouts, animations, and styles for all four themes |
 | [assets/img/cards/](assets/img/cards/) | Stores card images by theme |
 
-The settings page passes your choices to the game board as URL query parameters. For example, open `/src/playboard.html?theme=theme4&player=orange&cards=24` on the running server to start a 24-card game with the Foods theme and Orange going first. The game shuffles the cards each time the page loads.
+The settings page passes your choices to the game board as URL query parameters. For example, open `/src/playboard/playboard.html?theme=theme4&player=orange&cards=24` on the running server to start a 24-card game with the Foods theme and Orange going first. The game shuffles the cards each time the page loads.
 
 ### Run the tests
 
