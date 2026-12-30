@@ -3,8 +3,8 @@
 /**
  * Builds a face-down card with a one-based card number in its accessible label.
  *
- * @param {string} image - URL of the image revealed when the card is flipped.
- * @param {number} index - Zero-based position of the card in the shuffled deck.
+ * @param image - URL of the image revealed when the card is flipped.
+ * @param index - Zero-based position of the card in the shuffled deck.
  * @returns {string} HTML for a single card button with its cover and image.
  */
 export function renderCard(image: string, index: number) {

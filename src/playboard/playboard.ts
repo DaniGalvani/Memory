@@ -19,7 +19,7 @@ const gameOverDelayMs = 500;
  * Reads the game settings, applies the theme, and renders a shuffled deck.
  * Sets up the dialogs and enables card selection if the board is present.
  */
-function initializeGame() {
+function initializeGame(): void {
   const board = document.getElementById("playcards");
   if (!board) return;
 
@@ -42,13 +42,13 @@ function initializeGame() {
  * @param cards - Image URLs in the same order as the buttons on the board.
  * @param startingPlayer - Color of the player who turns over the first card.
  */
-function enablePairMatching(board: HTMLElement, cards: string[], startingPlayer: Player) {
+function enablePairMatching(board: HTMLElement, cards: string[], startingPlayer: Player): void {
   const game = createGame(cards, startingPlayer);
   const buttons = board.querySelectorAll<HTMLButtonElement>(".card");
   showCurrentPlayer(startingPlayer);
 
   for (const [index, card] of buttons.entries()) {
-    card.addEventListener("click", () => handleCardClick(game, buttons, index));
+    card.addEventListener("click", (): void => handleCardClick(game, buttons, index));
   }
 }
 
@@ -59,7 +59,7 @@ function enablePairMatching(board: HTMLElement, cards: string[], startingPlayer:
  * @param buttons - Card buttons in deck order.
  * @param index - Zero-based position of the card the player selected.
  */
-function handleCardClick(game: Game, buttons: NodeListOf<HTMLButtonElement>, index: number) {
+function handleCardClick(game: Game, buttons: NodeListOf<HTMLButtonElement>, index: number): void {
   const result = game.flipCard(index);
   if (!result) return;
 
@@ -80,11 +80,11 @@ function handleCardClick(game: Game, buttons: NodeListOf<HTMLButtonElement>, ind
  * @param second - Button for the second card in the pair.
  * @param result - Match details, including the updated scores and completion flag.
  */
-function showMatch(first: HTMLButtonElement, second: HTMLButtonElement, result: MatchResult) {
+function showMatch(first: HTMLButtonElement, second: HTMLButtonElement, result: MatchResult): void {
   first.disabled = true;
   second.disabled = true;
   renderScore(result.player, result.scores[result.player]);
-  if (result.complete) window.setTimeout(() => showGameOver(result.scores), gameOverDelayMs);
+  if (result.complete) window.setTimeout((): void => showGameOver(result.scores), gameOverDelayMs);
 }
 
 /**
@@ -95,8 +95,8 @@ function showMatch(first: HTMLButtonElement, second: HTMLButtonElement, result: 
  * @param first - Button for the first card revealed this turn.
  * @param second - Button for the card that did not match the first.
  */
-function scheduleFlipBack(game: Game, first: HTMLButtonElement, second: HTMLButtonElement) {
-  window.setTimeout(() => {
+function scheduleFlipBack(game: Game, first: HTMLButtonElement, second: HTMLButtonElement): void {
+  window.setTimeout((): void => {
     first.classList.remove("flipped");
     second.classList.remove("flipped");
     showCurrentPlayer(game.finishFlipBack());
@@ -108,7 +108,7 @@ function scheduleFlipBack(game: Game, first: HTMLButtonElement, second: HTMLButt
  *
  * @param player - Color of the player whose turn it is.
  */
-function showCurrentPlayer(player: Player) {
+function showCurrentPlayer(player: Player): void {
   document.body.classList.toggle("player-blue", player === "blue");
   document.body.classList.toggle("player-orange", player === "orange");
   document
@@ -122,7 +122,7 @@ function showCurrentPlayer(player: Player) {
  * @param player - The player whose score is being updated.
  * @param points - The number of pairs for the player.
  */
-function renderScore(player: Player, points: number) {
+function renderScore(player: Player, points: number): void {
   document.querySelector(`.points-${player}`)!.textContent = String(points);
 }
 

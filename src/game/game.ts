@@ -50,8 +50,8 @@ export function createCardPairs(cardCount: number, images: readonly string[]): s
  *
  * @param cards - Shuffled image URLs, one per card, in board order.
  * @param startingPlayer - Color of the player who takes the first turn.
- * @returns An object with `flipCard` to select a card and `finishFlipBack`
- * to pass the turn once a mismatched pair is hidden.
+ * @returns {import("../types/types").Game} A game with `flipCard` to select a card
+ * and `finishFlipBack` to pass the turn once a mismatched pair is hidden.
  */
 export function createGame(cards: readonly string[], startingPlayer: Player) {
   const state: GameState = {
@@ -69,13 +69,13 @@ export function createGame(cards: readonly string[], startingPlayer: Player) {
      * @param index - Zero-based position of the card in the deck.
      * @returns The selection outcome, or `null` if the move is invalid.
      */
-    flipCard: (index: number) => flipCard(state, index),
+    flipCard: (index: number): FlipResult | null => flipCard(state, index),
     /**
      * Resumes play once a mismatched pair is hidden.
      *
      * @returns The player whose turn it is now.
      */
-    finishFlipBack: () => finishFlipBack(state),
+    finishFlipBack: (): Player => finishFlipBack(state),
   };
 }
 

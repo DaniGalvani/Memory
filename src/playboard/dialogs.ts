@@ -14,16 +14,16 @@ const scoreDurationMs = 2000;
  * @param settings.startingPlayer - Player selected to go first, restored on exit.
  * @param settings.cardCount - Total number of cards on the board.
  */
-export function setupDialogs({ theme, startingPlayer, cardCount }: GameSettings) {
+export function setupDialogs({ theme, startingPlayer, cardCount }: GameSettings): void {
   const dialog = document.querySelector<HTMLDialogElement>("#quit-dialog")!;
-  dialog.querySelector("form")!.addEventListener("formdata", ({ formData }) => {
+  dialog.querySelector("form")!.addEventListener("formdata", ({ formData }): void => {
     formData.set("theme", theme);
     formData.set("player", startingPlayer);
     formData.set("cards", String(cardCount));
   });
 
   renderDialogLabels(dialog, theme);
-  document.querySelector(".game-exit")?.addEventListener("click", () => dialog.showModal());
+  document.querySelector(".game-exit")?.addEventListener("click", (): void => dialog.showModal());
 }
 
 /**
@@ -33,14 +33,14 @@ export function setupDialogs({ theme, startingPlayer, cardCount }: GameSettings)
  *
  * @param scores - Number of pairs each player found.
  */
-export function showGameOver(scores: Scores) {
+export function showGameOver(scores: Scores): void {
   const gameOver = document.querySelector<HTMLDialogElement>("#game-over")!;
   renderFinalScores(scores);
   gameOver.style.setProperty("--score-duration", `${scoreDurationMs}ms`);
   gameOver.showModal();
 
-  const timer = window.setTimeout(() => gameOver.close(), scoreDurationMs);
-  gameOver.addEventListener("close", () => handleGameOverClose(timer, scores), { once: true });
+  const timer = window.setTimeout((): void => gameOver.close(), scoreDurationMs);
+  gameOver.addEventListener("close", (): void => handleGameOverClose(timer, scores), { once: true });
 }
 
 /**
@@ -49,7 +49,7 @@ export function showGameOver(scores: Scores) {
  * @param timer - ID of the timeout that closes the final score dialog.
  * @param scores - Final scores used to determine the winner.
  */
-function handleGameOverClose(timer: number, scores: Scores) {
+function handleGameOverClose(timer: number, scores: Scores): void {
   window.clearTimeout(timer);
   const winner = document.querySelector<HTMLDialogElement>("#winner")!;
   renderWinner(winner, getWinner(scores));
@@ -63,7 +63,7 @@ function handleGameOverClose(timer: number, scores: Scores) {
  * @param dialog - Exit confirmation dialog containing the two buttons.
  * @param theme - Theme identifier used to choose the labels.
  */
-function renderDialogLabels(dialog: HTMLDialogElement, theme: string) {
+function renderDialogLabels(dialog: HTMLDialogElement, theme: string): void {
   if (theme === "theme2" || theme === "theme4") {
     dialog.querySelector(".quit-dialog__back")!.textContent = "No, back to game";
   }
@@ -80,7 +80,7 @@ function renderDialogLabels(dialog: HTMLDialogElement, theme: string) {
  *
  * @param scores - The final scores for both players.
  */
-function renderFinalScores(scores: Scores) {
+function renderFinalScores(scores: Scores): void {
   document.getElementById("final-blue")!.textContent = String(scores.blue);
   document.getElementById("final-orange")!.textContent = String(scores.orange);
 }
@@ -91,7 +91,7 @@ function renderFinalScores(scores: Scores) {
  * @param winner - The dialog element for the winner announcement.
  * @param result - The result of the game, either a player color or "draw".
  */
-function renderWinner(winner: HTMLDialogElement, result: Player | "draw") {
+function renderWinner(winner: HTMLDialogElement, result: Player | "draw"): void {
   winner.dataset.result = result;
   winner.querySelector(".winner__intro")!.textContent =
     result === "draw" ? "It’s a" : "The winner is";

@@ -20,7 +20,9 @@ const codeVibesCardImages = [
   "ts-card.svg",
   "vsc-card.svg",
   "vue-card.svg",
-].map((filename) => new URL(`../../assets/img/cards/theme1/${filename}`, import.meta.url).href);
+].map(
+  (filename) => new URL(`../../assets/img/cards/theme1/${filename}`, import.meta.url).href,
+);
 
 /** Game icons and characters for the Gaming theme. */
 const gamingCardImages = [
@@ -42,7 +44,9 @@ const gamingCardImages = [
   "squit2.svg",
   "squit3.svg",
   "todd.svg",
-].map((filename) => new URL(`../../assets/img/cards/theme2/${filename}`, import.meta.url).href);
+].map(
+  (filename) => new URL(`../../assets/img/cards/theme2/${filename}`, import.meta.url).href,
+);
 
 /** Illustrations from the DA Project theme. */
 const daProjectCardImages = [
@@ -64,7 +68,9 @@ const daProjectCardImages = [
   "tictactoe.svg",
   "trees.svg",
   "wave.svg",
-].map((filename) => new URL(`../../assets/img/cards/theme3/${filename}`, import.meta.url).href);
+].map(
+  (filename) => new URL(`../../assets/img/cards/theme3/${filename}`, import.meta.url).href,
+);
 
 /** Card images for the Foods theme. */
 const foodCardImages = [
@@ -86,7 +92,9 @@ const foodCardImages = [
   "sushi.svg",
   "tortilla.svg",
   "wrap.svg",
-].map((filename) => new URL(`../../assets/img/cards/theme4/${filename}`, import.meta.url).href);
+].map(
+  (filename) => new URL(`../../assets/img/cards/theme4/${filename}`, import.meta.url).href,
+);
 
 /** Maps each theme to the image URLs used to create card pairs. */
 export const cardImagesByTheme = {

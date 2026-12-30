@@ -20,7 +20,7 @@ const settingsActions = document.getElementById('set-actions')!;
 /**
  * Restores the selection, updates the preview, and connects the form events.
  */
-function initializeSettings() {
+function initializeSettings(): void {
   restoreSettings();
   updateSettings();
 
@@ -32,7 +32,7 @@ function initializeSettings() {
  * Checks radio buttons whose names and values match the URL parameters
  * sent back by the board. Unmatched groups keep their current selection.
  */
-function restoreSettings() {
+function restoreSettings(): void {
   const parameters = new URLSearchParams(window.location.search);
   for (const option of settingsForm.querySelectorAll<HTMLInputElement>('input[type="radio"]')) {
     if (parameters.get(option.name) === option.value) option.checked = true;
@@ -43,7 +43,7 @@ function restoreSettings() {
  * Enables Start and shows the selection summary when all required groups
  * are complete. Otherwise, disables Start and restores the placeholders.
  */
-function updateSettings() {
+function updateSettings(): void {
   const ready = settingsForm.checkValidity();
   startButton.disabled = !ready;
   settingsActions.classList.toggle('is-selected', ready);
@@ -57,7 +57,7 @@ function updateSettings() {
 /**
  * Displays the three selected options in the settings bar.
  */
-function showSelectedSettings() {
+function showSelectedSettings(): void {
   const theme = getPreviewOption('theme');
   const size = getPreviewOption('cards');
   const player = getPreviewOption('player');
@@ -69,15 +69,15 @@ function showSelectedSettings() {
  * Displays each selected option in the settings bar, using the corresponding
  * placeholder for any option passed as `null`.
  *
- * @param {HTMLInputElement | null} theme - Selected theme, or `null` to show "Game theme".
- * @param {HTMLInputElement | null} size - Selected card count, or `null` to show "Board size".
- * @param {HTMLInputElement | null} player - Selected starting player, or `null` to show "Player".
+ * @param theme - Selected theme, or `null` to show "Game theme".
+ * @param size - Selected card count, or `null` to show "Board size".
+ * @param player - Selected starting player, or `null` to show "Player".
  */
 function renderSettingsSummary(
   theme: HTMLInputElement | null,
   size: HTMLInputElement | null,
   player: HTMLInputElement | null,
-) {
+): void {
   if (themeLabel) themeLabel.textContent = theme?.labels?.[0]?.textContent ?? 'Game theme';
   if (boardSizeLabel)
     boardSizeLabel.textContent = size ? `Board-${size.value} Cards` : 'Board size';
@@ -90,7 +90,7 @@ function renderSettingsSummary(
 /**
  * Looks up the checked input for one group in the settings preview.
  *
- * @param {'theme' | 'cards' | 'player'} name - Name of the radio button group.
+ * @param name - Name of the radio button group.
  * @returns {HTMLInputElement | null} The checked input, or `null` if the group has no selection.
  */
 function getPreviewOption(name: 'theme' | 'cards' | 'player') {
@@ -103,7 +103,7 @@ function getPreviewOption(name: 'theme' | 'cards' | 'player') {
  *
  * @throws If the browser blocks storage access or the write exceeds the quota.
  */
-function saveCardCount() {
+function saveCardCount(): void {
   const cardCount = new FormData(settingsForm).get('cards');
   if (typeof cardCount === 'string') localStorage.setItem('cardCount', cardCount);
 }
